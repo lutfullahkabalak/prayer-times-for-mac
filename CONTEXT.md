@@ -123,7 +123,8 @@ Script kills the running debug instance first, then builds and opens (plain `ope
 - 2026-08-02: Fixed country match failure (`Turkey` vs `TÜRKİYE`) via `Resources/CountryAliases.json` + `CountryNameMapper` (ISO code first, then English aliases, then fuzzy `name`/`nameEn`). Covers ~200 ISO codes and common English aliases for Diyanet Turkish country names.
 
 ## Recent Changes
-- 2026-12-23: Version 1.1.0 (build 4) published on GitHub, the update feed and Homebrew. App Store upload still open
+- 2026-12-23: Version 1.1.0 (build 4) published on GitHub, the update feed and Homebrew. App Store build uploaded the same day
+- 2026-12-23: App Store Connect record created: app id `6851186059`, name "Prayer Times: Menu Bar" / "Namaz Vakitleri: Menü Çubuğu", SKU `prayertimes-mac`, free, 4+, 174 countries. China mainland is excluded: Apple asks for a Security Assessment report and an AIGC declaration there. Not submitted yet: content rights, EU trader status, privacy answers and review contact need the owner's own declaration
 - 2026-12-23: New icon, panel, menus and settings window after the HIG; App Store target; session log; UTC day fix
 - 2026-10-01: Version 1.0.3 (build 3) — refresh prayer data even when automatic location is unchanged; check freshness every minute and after wake in both location modes. Missing current-day data triggers a fetch instead of displaying an old day. Cancelled countdown timers exit cleanly. All 15 tests pass, including the live monthly API test.
 - 2026-09-26: Version 1.0.2 (build 2) — signed release that includes in-app update checks

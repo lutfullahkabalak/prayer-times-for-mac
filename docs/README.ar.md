@@ -74,8 +74,8 @@
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/settings.png" width="300" alt="إعدادات الموقع والتنبيهات" /><br />
-      الموقع والتنبيهات لكل صلاة
+      <img src="screenshots/settings.png" width="300" alt="الموقع" /><br />
+      الموقع
     </td>
     <td align="center" width="50%">
       <img src="screenshots/settings-general.png" width="300" alt="الإعدادات العامة" /><br />

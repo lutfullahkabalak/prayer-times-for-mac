@@ -74,8 +74,8 @@ Prayer Times آپ کے مینو بار میں رہتی ہے اور ہمیشہ و
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/settings.png" width="300" alt="مقام اور اطلاعات کی ترتیبات" /><br />
-      مقام اور ہر نماز کی الگ اطلاعات
+      <img src="screenshots/settings.png" width="300" alt="مقام" /><br />
+      مقام
     </td>
     <td align="center" width="50%">
       <img src="screenshots/settings-general.png" width="300" alt="عمومی ترتیبات" /><br />

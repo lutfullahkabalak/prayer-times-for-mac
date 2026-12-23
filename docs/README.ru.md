@@ -74,8 +74,8 @@ Prayer Times живёт в строке меню и всегда показыв�
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/settings.png" width="300" alt="Настройки местоположения и уведомлений" /><br />
-      Местоположение и уведомления для каждого намаза
+      <img src="screenshots/settings.png" width="300" alt="Местоположение" /><br />
+      Местоположение
     </td>
     <td align="center" width="50%">
       <img src="screenshots/settings-general.png" width="300" alt="Общие настройки" /><br />

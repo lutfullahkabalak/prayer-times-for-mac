@@ -74,8 +74,8 @@ Janë të disponueshme katër paraqitje, të ndërrueshme te Cilësimet.
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/settings.png" width="300" alt="Cilësimet e vendndodhjes dhe njoftimeve" /><br />
-      Vendndodhja dhe njoftimet për çdo namaz
+      <img src="screenshots/settings.png" width="300" alt="Vendndodhja" /><br />
+      Vendndodhja
     </td>
     <td align="center" width="50%">
       <img src="screenshots/settings-general.png" width="300" alt="Cilësimet e përgjithshme" /><br />

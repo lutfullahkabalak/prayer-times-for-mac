@@ -74,8 +74,8 @@ Er zijn vier indelingen beschikbaar, te wisselen in Instellingen.
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/settings.png" width="300" alt="Locatie- en meldingsinstellingen" /><br />
-      Locatie en meldingen per gebed
+      <img src="screenshots/settings.png" width="300" alt="Locatie" /><br />
+      Locatie
     </td>
     <td align="center" width="50%">
       <img src="screenshots/settings-general.png" width="300" alt="Algemene instellingen" /><br />

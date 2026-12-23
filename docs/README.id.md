@@ -74,8 +74,8 @@ Tersedia empat tata letak yang dapat diganti di Pengaturan.
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/settings.png" width="300" alt="Pengaturan lokasi dan notifikasi" /><br />
-      Lokasi dan notifikasi per waktu salat
+      <img src="screenshots/settings.png" width="300" alt="Lokasi" /><br />
+      Lokasi
     </td>
     <td align="center" width="50%">
       <img src="screenshots/settings-general.png" width="300" alt="Pengaturan umum" /><br />

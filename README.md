@@ -44,7 +44,7 @@ Prayer Times lives in your menu bar and always shows the prayer you are currentl
 
 ### Panel views
 
-Four layouts are available, switchable in Settings.
+Four layouts are available, switchable from the panel’s “…” menu or in Settings.
 
 <table>
   <tr>
@@ -74,8 +74,8 @@ Four layouts are available, switchable in Settings.
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/screenshots/settings.png" width="300" alt="Location and notification settings" /><br />
-      Location and per-prayer notifications
+      <img src="docs/screenshots/settings.png" width="300" alt="Location" /><br />
+      Location
     </td>
     <td align="center" width="50%">
       <img src="docs/screenshots/settings-general.png" width="300" alt="General settings" /><br />

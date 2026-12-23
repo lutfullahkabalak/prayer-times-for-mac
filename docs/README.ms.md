@@ -74,8 +74,8 @@ Empat susun atur tersedia dan boleh ditukar dalam Tetapan.
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/settings.png" width="300" alt="Tetapan lokasi dan pemberitahuan" /><br />
-      Lokasi dan pemberitahuan bagi setiap waktu
+      <img src="screenshots/settings.png" width="300" alt="Lokasi" /><br />
+      Lokasi
     </td>
     <td align="center" width="50%">
       <img src="screenshots/settings-general.png" width="300" alt="Tetapan am" /><br />

@@ -74,8 +74,8 @@ Quatre dispositions sont disponibles et se changent dans les Réglages.
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/settings.png" width="300" alt="Réglages de localisation et de notifications" /><br />
-      Localisation et notifications par prière
+      <img src="screenshots/settings.png" width="300" alt="Localisation" /><br />
+      Localisation
     </td>
     <td align="center" width="50%">
       <img src="screenshots/settings-general.png" width="300" alt="Réglages généraux" /><br />

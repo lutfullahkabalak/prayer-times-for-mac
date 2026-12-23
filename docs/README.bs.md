@@ -74,8 +74,8 @@ Dostupna su četiri rasporeda koja se biraju u Postavkama.
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/settings.png" width="300" alt="Postavke lokacije i obavještenja" /><br />
-      Lokacija i obavještenja po namazu
+      <img src="screenshots/settings.png" width="300" alt="Lokacija" /><br />
+      Lokacija
     </td>
     <td align="center" width="50%">
       <img src="screenshots/settings-general.png" width="300" alt="Opšte postavke" /><br />

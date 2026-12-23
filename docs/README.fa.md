@@ -74,8 +74,8 @@ Prayer Times در نوار منو می‌ماند و همیشه نمازی را 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/settings.png" width="300" alt="تنظیمات موقعیت و اعلان‌ها" /><br />
-      موقعیت و اعلان جداگانه برای هر وقت
+      <img src="screenshots/settings.png" width="300" alt="موقعیت" /><br />
+      موقعیت
     </td>
     <td align="center" width="50%">
       <img src="screenshots/settings-general.png" width="300" alt="تنظیمات عمومی" /><br />

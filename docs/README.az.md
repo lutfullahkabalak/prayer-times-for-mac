@@ -74,8 +74,8 @@ Ayarlardan dəyişdirilə bilən dörd düzülüş mövcuddur.
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/settings.png" width="300" alt="Məkan və bildiriş ayarları" /><br />
-      Məkan və hər vaxt üçün ayrıca bildirişlər
+      <img src="screenshots/settings.png" width="300" alt="Məkan" /><br />
+      Məkan
     </td>
     <td align="center" width="50%">
       <img src="screenshots/settings-general.png" width="300" alt="Ümumi ayarlar" /><br />

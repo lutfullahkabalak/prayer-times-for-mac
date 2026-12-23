@@ -74,8 +74,8 @@ Vier Layouts stehen zur Verfügung und lassen sich in den Einstellungen wechseln
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/settings.png" width="300" alt="Standort- und Benachrichtigungseinstellungen" /><br />
-      Standort und Benachrichtigungen pro Gebet
+      <img src="screenshots/settings.png" width="300" alt="Standort" /><br />
+      Standort
     </td>
     <td align="center" width="50%">
       <img src="screenshots/settings-general.png" width="300" alt="Allgemeine Einstellungen" /><br />

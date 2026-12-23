@@ -74,8 +74,8 @@ Ayarlar'dan seçebileceğiniz dört farklı yerleşim var.
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/tr/settings.png" width="300" alt="Konum ve bildirim ayarları" /><br />
-      Konum ve vakit bazlı bildirimler
+      <img src="screenshots/tr/settings.png" width="300" alt="Konum" /><br />
+      Konum
     </td>
     <td align="center" width="50%">
       <img src="screenshots/tr/settings-general.png" width="300" alt="Genel ayarlar" /><br />

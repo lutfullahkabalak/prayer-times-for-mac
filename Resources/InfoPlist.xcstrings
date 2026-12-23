@@ -1,0 +1,95 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayer Times uses your location to find your city and show its prayer times."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayer Times, şehrini bulup vakitlerini göstermek için konumunu kullanır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Prayer Times موقعك للعثور على مدينتك وعرض مواقيتها."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏Prayer Times از مکان شما برای یافتن شهر و نمایش اوقات آن استفاده می‌کند."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏Prayer Times آپ کا شہر تلاش کرنے اور اس کے اوقات دکھانے کے لیے آپ کا مقام استعمال کرتا ہے۔"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayer Times menggunakan lokasi Anda untuk menemukan kota Anda dan menampilkan waktu salatnya."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayer Times menggunakan lokasi anda untuk mencari bandar anda dan memaparkan waktu solatnya."
+          }
+        },
+        "bs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayer Times koristi vašu lokaciju da pronađe grad i prikaže njegova vremena."
+          }
+        },
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayer Times përdor vendndodhjen për të gjetur qytetin tuaj dhe për të shfaqur kohët e tij."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayer Times şəhərinizi tapmaq və vaxtlarını göstərmək üçün məkanınızdan istifadə edir."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayer Times verwendet deinen Standort, um deine Stadt zu finden und ihre Gebetszeiten anzuzeigen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayer Times utilise votre position pour trouver votre ville et afficher ses horaires."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayer Times gebruikt je locatie om je stad te vinden en de gebedstijden te tonen."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayer Times использует геопозицию, чтобы определить город и показать время намаза."
+          }
+        }
+      }
+    }
+  }
+}

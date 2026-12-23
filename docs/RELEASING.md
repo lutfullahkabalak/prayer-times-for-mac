@@ -31,11 +31,15 @@ The `PrayerTimesAppStore` scheme builds the same sources without Sparkle and wit
 sandbox exceptions (App Review 2.4.5). It shares the bundle identifier and version numbers.
 
 1. Publish `docs/privacy.html` (push to `main`); the app and App Store Connect link to it.
-2. Create the app record in App Store Connect for `com.lutfullahkabalak.prayertimes`:
+2. The app record exists (app id `6851186059`, `com.lutfullahkabalak.prayertimes`):
    category Lifestyle, privacy "Data Not Collected" (check it against `docs/privacy.html`),
    privacy policy and support URLs.
 3. Every upload needs a new `CURRENT_PROJECT_VERSION` in `project.yml`; then `xcodegen generate`.
 4. In Xcode choose the `PrayerTimesAppStore` scheme, Product > Archive, then Distribute App >
    App Store Connect, team `NT667YPH5X`.
+   From the terminal: `xcodebuild archive`, then `xcodebuild -exportArchive` with
+   `-allowProvisioningUpdates` and an export options plist using method `app-store-connect`
+   and destination `upload`. Archive with a derived data folder of its own, otherwise
+   Sparkle from the GitHub build ends up in the package.
 5. Screenshots must be 1280×800, 1440×900, 2560×1600 or 2880×1800. `scripts/snapshots.sh`
    captures the panel and settings with transparent corners as raw material.

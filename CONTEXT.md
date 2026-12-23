@@ -116,6 +116,7 @@ Script kills the running debug instance first, then builds and opens (plain `ope
 - Turkish set in `docs/screenshots/tr/` (same names, no `app-icon`/`panel-rtl`); only `README.tr.md` uses it
 - Capture with `SNAPSHOT_MANUAL=1 ./scripts/snapshots.sh <folder> tr,en,ar` (Istanbul, both appearances, no Screen
   Recording permission needed because the app captures its own windows). `menubar.png` is still taken by hand
+- App Store listing text, privacy answers and review notes: `docs/appstore/listing.md`; screenshots: `scripts/appstore-screenshots.py`
 - `docs/privacy.html` is the privacy policy linked from the app; keep it in line with what the app really requests
 
 ## Known Issues / Investigation

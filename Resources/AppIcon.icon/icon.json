@@ -1,0 +1,86 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "srgb:0.29020,0.47059,0.94118,1.00000",
+          "srgb:0.14902,0.13725,0.58039,1.00000"
+        ]
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "srgb:0.14510,0.16471,0.36078,1.00000",
+          "srgb:0.04314,0.04706,0.12157,1.00000"
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "3-moon.svg",
+          "name": "3-moon",
+          "glass": true
+        }
+      ],
+      "name": "Moon",
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.5
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      }
+    },
+    {
+      "layers": [
+        {
+          "image-name": "2-inner-arch.svg",
+          "name": "2-inner-arch",
+          "glass": true
+        }
+      ],
+      "name": "Inner Arch",
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.5
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.1
+      }
+    },
+    {
+      "layers": [
+        {
+          "image-name": "1-outer-arch.svg",
+          "name": "1-outer-arch",
+          "glass": true,
+          "opacity": 0.45
+        }
+      ],
+      "name": "Outer Arch",
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.3
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.6
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}

@@ -59,6 +59,20 @@ enum CountryNameMapper {
         return table.aliases.first { normalize($0.key) == key }?.value
     }
 
+    private static let isoByName: [String: String] = Dictionary(
+        table.iso.map { (normalize($0.value), $0.key) },
+        uniquingKeysWith: { first, _ in first }
+    )
+
+    /// The API only has Turkish country names. Known countries are shown in the app's language.
+    static func displayName(for country: Country, locale: Locale) -> String {
+        if let iso = isoByName[normalize(country.name)],
+           let localized = locale.localizedString(forRegionCode: iso) {
+            return localized
+        }
+        return LocationName.display(country.name)
+    }
+
     static func diyanetName(forISOCode isoCode: String) -> String? {
         table.iso[isoCode.uppercased()]
     }

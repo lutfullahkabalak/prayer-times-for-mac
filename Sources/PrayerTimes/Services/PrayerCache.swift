@@ -3,11 +3,15 @@ import Foundation
 enum PrayerCache {
     private static let fileName = "prayer-cache.json"
 
-    static func cacheURL() -> URL {
+    static func folderURL() -> URL {
         let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
         let folder = appSupport.appendingPathComponent("PrayerTimes", isDirectory: true)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        return folder.appendingPathComponent(fileName)
+        return folder
+    }
+
+    static func cacheURL() -> URL {
+        folderURL().appendingPathComponent(fileName)
     }
 
     static func load() -> CachedPrayerData? {
@@ -31,10 +35,6 @@ enum PrayerCache {
         let data = try encoder.encode(cache)
         try data.write(to: url, options: .atomic)
     }
-
-    static func clear() {
-        try? FileManager.default.removeItem(at: cacheURL())
-    }
 }
 
 struct PrayerNotificationPreference: Codable, Equatable, Sendable {
@@ -42,6 +42,27 @@ struct PrayerNotificationPreference: Codable, Equatable, Sendable {
     var notifyAtTime: Bool
     var preAlertEnabled: Bool
     var preAlertMinutes: Int
+
+    /// The settings show two choices per prayer: a notification at the time and a reminder before it.
+    /// `enabled` stays in the stored format so preferences from earlier versions keep working.
+    var alertsAtTime: Bool { enabled && notifyAtTime }
+    /// 0 means no reminder.
+    var reminderMinutes: Int { enabled && preAlertEnabled ? preAlertMinutes : 0 }
+
+    mutating func setAlertsAtTime(_ value: Bool) {
+        let reminder = reminderMinutes > 0
+        notifyAtTime = value
+        preAlertEnabled = reminder
+        enabled = value || reminder
+    }
+
+    mutating func setReminderMinutes(_ minutes: Int) {
+        let atTime = alertsAtTime
+        notifyAtTime = atTime
+        preAlertEnabled = minutes > 0
+        if minutes > 0 { preAlertMinutes = Self.clampedMinutes(minutes) }
+        enabled = atTime || preAlertEnabled
+    }
 
     static func makeDefault(preAlertMinutes: Int = 10) -> PrayerNotificationPreference {
         PrayerNotificationPreference(
@@ -68,7 +89,8 @@ enum SettingsStore {
         static let notificationsEnabled = "notificationsEnabled"
         static let preAlertMinutes = "preAlertMinutes"
         static let notificationPreferences = "notificationPreferences"
-        static let launchAtLogin = "launchAtLogin"
+        static let loginSuggestionAnswered = "loginSuggestionAnswered"
+        static let settingsPane = "settingsPane"
         static let appLanguage = "appLanguage"
         static let panelViewStyle = "panelViewStyle"
         static let menuBarIconStyle = "menuBarIconStyle"
@@ -143,9 +165,14 @@ enum SettingsStore {
         notificationPreferences = prefs
     }
 
-    static var launchAtLogin: Bool {
-        get { defaults.bool(forKey: Key.launchAtLogin) }
-        set { defaults.set(newValue, forKey: Key.launchAtLogin) }
+    static var loginSuggestionAnswered: Bool {
+        get { defaults.bool(forKey: Key.loginSuggestionAnswered) }
+        set { defaults.set(newValue, forKey: Key.loginSuggestionAnswered) }
+    }
+
+    static var settingsPane: String? {
+        get { defaults.string(forKey: Key.settingsPane) }
+        set { defaults.set(newValue, forKey: Key.settingsPane) }
     }
 
     static var appLanguage: String {

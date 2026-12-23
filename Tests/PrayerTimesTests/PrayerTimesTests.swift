@@ -2,6 +2,11 @@ import Foundation
 import Testing
 @testable import PrayerTimes
 
+/// The API marks a calendar day as midnight UTC.
+func apiDay(_ year: Int, _ month: Int, _ day: Int) -> Date {
+    AppDateFormatters.dayKey.date(from: String(format: "%04d-%02d-%02d", year, month, day))!
+}
+
 @Test func decodePrayerTimesPayload() throws {
     let json = """
     {
@@ -100,15 +105,9 @@ import Testing
     var calendar = Calendar(identifier: .gregorian)
     calendar.timeZone = timeZone
 
-    var day2Components = DateComponents()
-    day2Components.year = 2026
-    day2Components.month = 8
-    day2Components.day = 2
-    let day2 = try #require(calendar.date(from: day2Components))
+    let day2 = apiDay(2026, 8, 2)
 
-    var day1Components = day2Components
-    day1Components.day = 1
-    let day1 = try #require(calendar.date(from: day1Components))
+    let day1 = apiDay(2026, 8, 1)
 
     let times = PrayerTimesPayload(
         imsak: "04:10",
@@ -137,7 +136,7 @@ import Testing
 }
 
 @Test func countdownFormatting() {
-    #expect(TimeInterval(83).countdownText == "1:23")
+    #expect(TimeInterval(83).menuBarCountdownText == "1:23")
     #expect(TimeInterval(4500).menuBarCountdownText == "1:15")
 }
 
@@ -271,8 +270,11 @@ import Testing
     let timeZone = TimeZone(identifier: "Europe/Istanbul")!
     let now = Date()
     let yesterday = now.addingTimeInterval(-86400)
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = timeZone
+    let parts = calendar.dateComponents([.year, .month, .day], from: yesterday)
     let day = DayTimes(
-        date: yesterday,
+        date: apiDay(parts.year!, parts.month!, parts.day!),
         times: PrayerTimesPayload(imsak: "04:10", gunes: "05:54", ogle: "13:15",
                                  ikindi: "17:09", aksam: "20:27", yatsi: "22:04"),
         hijriDate: nil

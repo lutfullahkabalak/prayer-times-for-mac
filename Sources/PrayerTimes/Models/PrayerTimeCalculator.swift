@@ -34,11 +34,12 @@ enum PrayerTimeCalculator {
 
         let next = boundaries[nextIndex]
         let previous = nextIndex > 0 ? boundaries[nextIndex - 1] : nil
-        let active = activePrayerPeriod(after: previous)
 
         return ActivePrayerState(
-            prayer: active,
+            prayer: previous?.marker ?? .yatsi,
+            nextPrayer: next.marker,
             remaining: next.date.timeIntervalSince(now),
+            periodStart: previous?.date,
             nextBoundary: next.date
         )
     }
@@ -56,7 +57,7 @@ enum PrayerTimeCalculator {
         var boundaries: [Boundary] = []
 
         for day in sortedDays {
-            let dayStart = calendar.startOfDay(for: day.date)
+            let dayStart = day.startOfDay(in: timeZone)
             for prayer in Prayer.allCases {
                 guard let date = parseTime(day.times.time(for: prayer), on: dayStart, timeZone: timeZone) else {
                     continue
@@ -66,31 +67,12 @@ enum PrayerTimeCalculator {
         }
 
         if let lastDay = sortedDays.last,
-           let tomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: lastDay.date)),
+           let tomorrow = calendar.date(byAdding: .day, value: 1, to: lastDay.startOfDay(in: timeZone)),
            let tomorrowImsak = parseTime(lastDay.times.imsak, on: tomorrow, timeZone: timeZone) {
             boundaries.append(Boundary(marker: .imsak, date: tomorrowImsak))
         }
 
         return boundaries.sorted { $0.date < $1.date }
-    }
-
-    private static func activePrayerPeriod(after previous: Boundary?) -> Prayer {
-        guard let previous else { return .yatsi }
-
-        switch previous.marker {
-        case .yatsi:
-            return .yatsi
-        case .imsak:
-            return .imsak
-        case .gunes:
-            return .gunes
-        case .ogle:
-            return .ogle
-        case .ikindi:
-            return .ikindi
-        case .aksam:
-            return .aksam
-        }
     }
 
     static func isCardActive(prayer: Prayer, activePrayer: Prayer?) -> Bool {
@@ -100,22 +82,12 @@ enum PrayerTimeCalculator {
     static func todayDay(from days: [DayTimes], now: Date, timeZone: TimeZone) -> DayTimes? {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
-        return days.first { calendar.isDate($0.date, inSameDayAs: now) }
+        return days.first { calendar.isDate($0.startOfDay(in: timeZone), inSameDayAs: now) }
     }
 }
 
 extension TimeInterval {
-    var countdownText: String {
-        let total = max(0, Int(self))
-        let hours = total / 3600
-        let minutes = (total % 3600) / 60
-        let seconds = total % 60
-        if hours > 0 {
-            return String(format: "%d:%02d", hours, minutes)
-        }
-        return String(format: "%d:%02d", minutes, seconds)
-    }
-
+    /// Compact form for the menu bar: `1:15` hours, or `4:09` minutes and seconds in the last hour.
     var menuBarCountdownText: String {
         let total = max(0, Int(self))
         let hours = total / 3600
@@ -125,5 +97,15 @@ extension TimeInterval {
             return String(format: "%d:%02d", hours, minutes)
         }
         return String(format: "%d:%02d", minutes, seconds)
+    }
+
+    /// Unambiguous form for the panel, with units in the app's language: `1 hr, 15 min`.
+    func countdownText(locale: Locale, width: Duration.UnitsFormatStyle.UnitWidth = .abbreviated) -> String {
+        let total = max(0, Int(self))
+        let units: Set<Duration.UnitsFormatStyle.Unit> = total >= 3600 ? [.hours, .minutes] : [.minutes, .seconds]
+        return Duration.seconds(total).formatted(
+            .units(allowed: units, width: width, zeroValueUnits: .hide, fractionalPart: .hide(rounded: .down))
+                .locale(locale)
+        )
     }
 }

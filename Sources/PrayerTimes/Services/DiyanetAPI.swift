@@ -66,17 +66,12 @@ struct DiyanetAPI: Sendable {
         return loaded
     }
 
-    func searchDistricts(query: String) async throws -> [District] {
-        let encoded = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? query
-        return try await get(path: "/api/locations/search/districts", query: ["q": encoded])
-    }
-
-    func fetchMonthlyPrayerTimes(districtId: String) async throws -> [DayTimes] {
-        try await get(path: "/api/prayer-times/\(districtId)/monthly")
-    }
-
-    func fetchDailyPrayerTimes(districtId: String) async throws -> [DayTimes] {
-        try await get(path: "/api/prayer-times/\(districtId)/daily")
+    /// Returns the calendar month that contains `startDate` (`YYYY-MM-DD`), or the current month.
+    func fetchMonthlyPrayerTimes(districtId: String, startDate: String? = nil) async throws -> [DayTimes] {
+        try await get(
+            path: "/api/prayer-times/\(districtId)/monthly",
+            query: startDate.map { ["startDate": $0] } ?? [:]
+        )
     }
 
     private func get<T: Decodable>(path: String, query: [String: String] = [:]) async throws -> T {

@@ -10,58 +10,63 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
     private var updateTimer: Timer?
     private var globalClickMonitor: Any?
     private var nextTimeFormatter: DateFormatter?
-    private var nextTimeFormatterLocale: String?
-    private var nextTimeFormatterTimeZone: TimeZone?
+    private var shown: Appearance?
 
-    private static let fallbackContentSize = NSSize(width: 420, height: 580)
-    private static let menuBarIconSize = NSSize(width: 18, height: 18)
+    private static let iconSize = NSSize(width: 18, height: 18)
 
-    func refresh() {
-        updateTitle()
-    }
+    /// What the status item currently displays, to skip redundant redraws every second.
+    private struct Appearance: Equatable {
+        var icon: Icon?
+        var title: String
+        var toolTip: String
 
-    func syncPopoverSize() {
-        guard let popover,
-              let hosting = popover.contentViewController as? NSHostingController<MenuBarRootWrapper> else { return }
-
-        hosting.view.layoutSubtreeIfNeeded()
-        let size = hosting.preferredContentSize
-        guard size.width > 0, size.height > 0 else {
-            popover.contentSize = Self.fallbackContentSize
-            return
+        enum Icon: Equatable {
+            case symbol(String)
+            case appMark
+            case appIcon
         }
-        popover.contentSize = size
     }
+
+    var isPanelShown: Bool { popover?.isShown ?? false }
 
     func setup() {
         guard statusItem == nil else { return }
 
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        item.button?.target = self
-        item.button?.action = #selector(togglePopoverFromButton)
+        item.autosaveName = "PrayerTimes"
+        if let button = item.button {
+            button.target = self
+            button.action = #selector(statusItemClicked)
+            button.sendAction(on: [.leftMouseUp, .rightMouseUp])
+            button.font = .monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
+            button.imageScaling = .scaleProportionallyDown
+        }
         statusItem = item
 
         let popover = NSPopover()
         popover.behavior = .transient
         popover.animates = true
         popover.delegate = self
-        let hosting = NSHostingController(
-            rootView: MenuBarRootWrapper(store: AppCoordinator.shared.store)
-        )
+        let hosting = NSHostingController(rootView: PanelView(store: AppCoordinator.shared.store))
+        // The popover follows the preferred size of its content.
         hosting.sizingOptions = [.preferredContentSize]
         popover.contentViewController = hosting
-        popover.contentSize = Self.fallbackContentSize
         self.popover = popover
 
-        updateTitle()
-        startUpdateTimer()
+        refresh()
+        let timer = Timer(timeInterval: 1, repeats: true) { _ in
+            MainActor.assumeIsolated { MenuBarController.shared.refresh() }
+        }
+        timer.tolerance = 0.1
+        RunLoop.main.add(timer, forMode: .common)
+        updateTimer = timer
     }
 
     func teardown() {
         updateTimer?.invalidate()
         updateTimer = nil
-        stopDismissMonitors()
-        popover?.performClose(nil)
+        stopDismissMonitor()
+        popover?.close()
         popover = nil
         if let statusItem {
             NSStatusBar.system.removeStatusItem(statusItem)
@@ -69,223 +74,169 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         statusItem = nil
     }
 
-    @objc private func togglePopoverFromButton() {
-        togglePopover()
-    }
+    // MARK: Panel and menu
 
-    func togglePopover() {
-        guard let button = statusItem?.button, let popover else { return }
-        if popover.isShown {
-            closePopover()
+    @objc private func statusItemClicked() {
+        let event = NSApp.currentEvent
+        if event?.type == .rightMouseUp || event?.modifierFlags.contains(.control) == true {
+            showMenu()
         } else {
-            openPopover(relativeTo: button)
+            togglePopover()
         }
     }
 
-    func openPopover(relativeTo button: NSView) {
-        guard let popover else { return }
-        syncPopoverSize()
-        popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
-        popover.contentViewController?.view.window?.makeKey()
+    private func showMenu() {
+        closePopover()
+        // Attaching the menu only for this click keeps the left click for the panel.
+        statusItem?.menu = AppMenu.commandMenu()
+        statusItem?.button?.performClick(nil)
+        statusItem?.menu = nil
+    }
+
+    func togglePopover() {
+        if isPanelShown {
+            closePopover()
+        } else {
+            openPopover()
+        }
+    }
+
+    func openPopover() {
+        guard let popover, !popover.isShown, let button = statusItem?.button else { return }
         AppCoordinator.shared.store.setPanelOpen(true)
-        startDismissMonitors()
-        DispatchQueue.main.async { [weak self] in
-            self?.syncPopoverSize()
+        // Otherwise the panel takes the menu bar's look, which depends on the wallpaper.
+        popover.appearance = NSApp.effectiveAppearance
+        // Opens and closes at once like the system's own menu bar panels, so a quick second click
+        // is not lost in a closing animation. Size changes while open are still animated.
+        popover.animates = false
+        popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        popover.animates = true
+        popover.contentViewController?.view.window?.makeKey()
+        startDismissMonitor()
+    }
+
+    /// Falls back to the settings window when a full menu bar (or the notch) hides the item.
+    func showPanelOrSettings() {
+        let isItemVisible = statusItem?.button?.window?.occlusionState.contains(.visible) ?? false
+        if isItemVisible {
+            openPopover()
+        } else {
+            SettingsWindowController.shared.show()
         }
     }
 
     func closePopover() {
+        popover?.animates = false
         popover?.performClose(nil)
     }
 
     func popoverDidClose(_ notification: Notification) {
-        stopDismissMonitors()
-        PanelLayout.shared.showSettings = false
+        stopDismissMonitor()
         AppCoordinator.shared.store.setPanelOpen(false)
     }
 
     /// Transient alone misses other menu-bar status item clicks; close on any outside-app click.
-    private func startDismissMonitors() {
-        stopDismissMonitors()
-        globalClickMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
-            Task { @MainActor in
-                self?.closePopover()
-            }
+    private func startDismissMonitor() {
+        stopDismissMonitor()
+        globalClickMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { _ in
+            Task { @MainActor in MenuBarController.shared.closePopover() }
         }
     }
 
-    private func stopDismissMonitors() {
+    private func stopDismissMonitor() {
         if let globalClickMonitor {
             NSEvent.removeMonitor(globalClickMonitor)
             self.globalClickMonitor = nil
         }
     }
 
-    private func startUpdateTimer() {
-        updateTimer?.invalidate()
-        updateTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
-            Task { @MainActor in
-                self?.updateTitle()
-            }
-        }
-        if let updateTimer {
-            RunLoop.main.add(updateTimer, forMode: .common)
-        }
+    // MARK: Status item
+
+    func refresh() {
+        let store = AppCoordinator.shared.store
+        apply(appearance(for: store.tick(), store: store))
     }
 
-    private func updateTitle() {
-        guard let button = statusItem?.button else { return }
-
-        let store = AppCoordinator.shared.store
-        let iconStyle = effectiveIconStyle(
-            iconStyle: MenuBarIconStyle.from(storageValue: SettingsStore.menuBarIconStyle),
-            showName: SettingsStore.menuBarShowPrayerName,
-            timeDisplay: MenuBarTimeDisplay.from(storageValue: SettingsStore.menuBarTimeDisplay)
-        )
+    private func appearance(for state: ActivePrayerState?, store: PrayerStore) -> Appearance {
         let showName = SettingsStore.menuBarShowPrayerName
         let timeDisplay = MenuBarTimeDisplay.from(storageValue: SettingsStore.menuBarTimeDisplay)
+        var iconStyle = MenuBarIconStyle.from(storageValue: SettingsStore.menuBarIconStyle)
+        if iconStyle == .none, !showName, timeDisplay == .none {
+            iconStyle = .prayer
+        }
 
-        guard let state = PrayerTimeCalculator.activePrayer(
-            now: Date(),
-            days: store.days,
-            timeZone: store.timeZone
-        ) else {
-            applyMenuBarAppearance(
-                to: button,
-                image: fallbackImage(for: iconStyle),
-                title: store.isLoading ? " …" : (showName ? " Prayer Times" : ""),
-                imageOnly: !showName && !store.isLoading,
-                toolTip: "Prayer Times"
-            )
-            return
+        guard let state else {
+            // Without data there is no text, so always keep an icon to click.
+            let icon = icon(for: iconStyle, prayer: nil) ?? .appMark
+            return Appearance(icon: icon, title: store.isLoading ? "…" : "", toolTip: L10n.appName)
         }
 
         let name = state.prayer.localizedName
-        let countdown = state.remaining.menuBarCountdownText
-        let nextTime = formattedNextTime(state.nextBoundary, timeZone: store.timeZone)
-
-        var titleParts: [String] = []
-        if showName {
-            titleParts.append(name)
-        }
-        if let timeText = timeText(for: timeDisplay, countdown: countdown, nextTime: nextTime) {
-            titleParts.append(timeText)
+        let nextTime = formattedTime(state.nextBoundary, timeZone: store.timeZone)
+        let time: String? = switch timeDisplay {
+        case .none: nil
+        case .remaining: state.remaining.menuBarCountdownText
+        case .nextTime: nextTime
         }
 
-        let title = titleParts.isEmpty ? "" : " \(titleParts.joined(separator: " "))"
-        let imageOnly = title.isEmpty && iconStyle != .none
-
-        applyMenuBarAppearance(
-            to: button,
-            image: menuBarImage(for: iconStyle, prayer: state.prayer),
-            title: title,
-            imageOnly: imageOnly,
-            toolTip: "\(name) · \(countdown) · \(nextTime)"
+        return Appearance(
+            icon: icon(for: iconStyle, prayer: state.prayer),
+            title: [showName ? name : nil, time].compactMap(\.self).joined(separator: " "),
+            toolTip: "\(name)\n\(state.nextPrayer.localizedName) \(nextTime)"
         )
     }
 
-    private func effectiveIconStyle(
-        iconStyle: MenuBarIconStyle,
-        showName: Bool,
-        timeDisplay: MenuBarTimeDisplay
-    ) -> MenuBarIconStyle {
-        if iconStyle == .none, !showName, timeDisplay == .none {
-            return .prayer
-        }
-        return iconStyle
-    }
-
-    private func timeText(
-        for display: MenuBarTimeDisplay,
-        countdown: String,
-        nextTime: String
-    ) -> String? {
-        switch display {
+    private func icon(for style: MenuBarIconStyle, prayer: Prayer?) -> Appearance.Icon? {
+        switch style {
         case .none: nil
-        case .remaining: countdown
-        case .nextTime: nextTime
+        case .prayer: prayer.map { .symbol($0.systemImage) } ?? .appMark
+        case .appMono: .appMark
+        case .appColor: .appIcon
         }
     }
 
-    private func formattedNextTime(_ date: Date, timeZone: TimeZone) -> String {
-        let localeCode = L10n.effectiveLanguageCode
-        if nextTimeFormatter == nil
-            || nextTimeFormatterLocale != localeCode
-            || nextTimeFormatterTimeZone != timeZone {
+    private func apply(_ new: Appearance) {
+        guard new != shown, let button = statusItem?.button else { return }
+        if new.icon != shown?.icon {
+            button.image = new.icon.flatMap(image)
+        }
+        button.title = new.title
+        button.imagePosition = new.title.isEmpty ? .imageOnly : (new.icon == nil ? .noImage : .imageLeading)
+        if new.toolTip != shown?.toolTip {
+            button.toolTip = new.toolTip
+        }
+        button.setAccessibilityLabel(new.toolTip.replacingOccurrences(of: "\n", with: ", "))
+        button.setAccessibilityValue(new.title)
+        shown = new
+    }
+
+    private func image(for icon: Appearance.Icon) -> NSImage? {
+        switch icon {
+        case .symbol(let name):
+            return NSImage(systemSymbolName: name, accessibilityDescription: nil)
+        case .appMark:
+            let image = NSImage(named: "AppMark")?.copy() as? NSImage
+            image?.size = Self.iconSize
+            image?.isTemplate = true
+            return image
+        case .appIcon:
+            let image = NSApp.applicationIconImage.copy() as? NSImage
+            image?.size = Self.iconSize
+            return image
+        }
+    }
+
+    private func formattedTime(_ date: Date, timeZone: TimeZone) -> String {
+        let formatter = nextTimeFormatter ?? {
             let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: "en_US_POSIX")
             formatter.dateFormat = "HH:mm"
-            formatter.locale = Locale(identifier: localeCode)
-            formatter.timeZone = timeZone
             nextTimeFormatter = formatter
-            nextTimeFormatterLocale = localeCode
-            nextTimeFormatterTimeZone = timeZone
+            return formatter
+        }()
+        if formatter.timeZone != timeZone {
+            formatter.timeZone = timeZone
         }
-        return nextTimeFormatter?.string(from: date) ?? ""
-    }
-
-    private func menuBarImage(for style: MenuBarIconStyle, prayer: Prayer) -> NSImage? {
-        switch style {
-        case .none:
-            nil
-        case .prayer:
-            NSImage(systemSymbolName: prayer.systemImage, accessibilityDescription: prayer.localizedName)
-        case .appMono:
-            menuBarImage(from: applicationIconImage(), template: true)
-        case .appColor:
-            menuBarImage(from: applicationIconImage(), template: false)
-        }
-    }
-
-    private func fallbackImage(for style: MenuBarIconStyle) -> NSImage? {
-        switch style {
-        case .none:
-            nil
-        case .prayer:
-            NSImage(systemSymbolName: "moon.stars", accessibilityDescription: nil)
-        case .appMono:
-            menuBarImage(from: applicationIconImage(), template: true)
-        case .appColor:
-            menuBarImage(from: applicationIconImage(), template: false)
-        }
-    }
-
-    private func applicationIconImage() -> NSImage {
-        if let mosque = NSImage(named: "Mosque"), mosque.size.width > 0 {
-            return mosque
-        }
-        if let icon = NSApp.applicationIconImage, icon.size.width > 0 {
-            return icon
-        }
-        return NSImage(named: "AppIcon") ?? NSImage(systemSymbolName: "moon.stars.fill", accessibilityDescription: nil)!
-    }
-
-    private func menuBarImage(from source: NSImage, template: Bool) -> NSImage {
-        let copy = source.copy() as? NSImage ?? source
-        copy.isTemplate = template
-        copy.size = Self.menuBarIconSize
-        return copy
-    }
-
-    private func applyMenuBarAppearance(
-        to button: NSStatusBarButton,
-        image: NSImage?,
-        title: String,
-        imageOnly: Bool,
-        toolTip: String
-    ) {
-        button.image = image
-        button.imagePosition = imageOnly ? .imageOnly : .imageLeading
-        button.imageScaling = .scaleProportionallyDown
-        button.font = NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .medium)
-        button.title = title
-        button.toolTip = toolTip
-    }
-}
-
-struct MenuBarRootWrapper: View {
-    let store: PrayerStore
-
-    var body: some View {
-        MenuBarRoot(store: store)
+        return formatter.string(from: date)
     }
 }

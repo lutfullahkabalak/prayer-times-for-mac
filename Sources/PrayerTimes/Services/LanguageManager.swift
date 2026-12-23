@@ -21,12 +21,22 @@ final class LanguageManager {
         RTLHelper.isRTL(for: currentCode) ? .rightToLeft : .leftToRight
     }
 
+    /// App language with the region settings (calendar, numbers) of the Mac.
+    var locale: Locale {
+        var components = Locale.Components(locale: .current)
+        components.languageComponents.languageCode = Locale.LanguageCode(currentCode)
+        components.languageComponents.script = nil
+        components.numberingSystem = Locale.NumberingSystem("latn")
+        components.calendar = .gregorian
+        return Locale(components: components)
+    }
+
     func apply(_ language: AppLanguage) {
         SettingsStore.appLanguage = language.storageValue
         currentCode = L10n.effectiveLanguageCode
-    }
-
-    func reload() {
-        currentCode = L10n.effectiveLanguageCode
+        AppMenu.install()
+        SettingsWindowController.shared.languageDidChange()
+        MenuBarController.shared.refresh()
+        Task { await NotificationService.shared.reschedule(with: AppCoordinator.shared.store.cache) }
     }
 }

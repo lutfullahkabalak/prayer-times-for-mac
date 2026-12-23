@@ -36,18 +36,29 @@ settings:
     CURRENT_PROJECT_VERSION: 3
     MARKETING_VERSION: 1.0.3
 
-targets:
-  PrayerTimes:
+targetTemplates:
+  App:
     type: application
     platform: macOS
     sources:
       - path: Sources/PrayerTimes
+      - path: Resources/AppIcon.icon
+        buildPhase: resources
       - path: Resources/Assets.xcassets
         buildPhase: resources
       - path: Resources/Localizable.xcstrings
         buildPhase: resources
+      - path: Resources/InfoPlist.xcstrings
+        buildPhase: resources
       - path: Resources/CountryAliases.json
         buildPhase: resources
+      - path: Resources/PrivacyInfo.xcprivacy
+        buildPhase: resources
+
+targets:
+  # Direct download and Homebrew. Updates itself with Sparkle.
+  PrayerTimes:
+    templates: [App]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.lutfullahkabalak.prayertimes
@@ -66,11 +77,32 @@ targets:
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.network.client: true
-        com.apple.security.files.user-selected.read-only: true
         com.apple.security.personal-information.location: true
         com.apple.security.temporary-exception.mach-lookup.global-name:
           - com.lutfullahkabalak.prayertimes-spks
           - com.lutfullahkabalak.prayertimes-spki
+
+  # Mac App Store. Same app without Sparkle and without sandbox exceptions.
+  PrayerTimesAppStore:
+    templates: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lutfullahkabalak.prayertimes
+        PRODUCT_NAME: PrayerTimes
+        PRODUCT_MODULE_NAME: PrayerTimes
+        INFOPLIST_FILE: Resources/Info-AppStore.plist
+        GENERATE_INFOPLIST_FILE: false
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) APPSTORE"
+        ENABLE_HARDENED_RUNTIME: YES
+    entitlements:
+      path: Resources/PrayerTimes-AppStore.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.personal-information.location: true
 
   PrayerTimesTests:
     type: bundle.unit-test
@@ -95,3 +127,10 @@ schemes:
     test:
       targets:
         - PrayerTimesTests
+
+  PrayerTimesAppStore:
+    build:
+      targets:
+        PrayerTimesAppStore: all
+    archive:
+      config: Release

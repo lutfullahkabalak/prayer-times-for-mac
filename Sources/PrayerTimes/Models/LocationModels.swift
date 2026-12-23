@@ -76,28 +76,22 @@ struct CachedPrayerData: Codable, Sendable {
     let fetchedAt: Date
     let districtId: String
 
-    var isStale: Bool {
-        let threeDays: TimeInterval = 3 * 24 * 60 * 60
-        return Date().timeIntervalSince(fetchedAt) > threeDays
-    }
+    /// How far ahead times should be available for notifications and offline use.
+    static let lookahead: TimeInterval = 7 * 24 * 60 * 60
 
-    func day(for date: Date, timeZone: TimeZone) -> DayTimes? {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = timeZone
-        let target = calendar.startOfDay(for: date)
-        return days.first { calendar.isDate($0.date, inSameDayAs: target) }
+    func needsRefresh(at now: Date) -> Bool {
+        let age = now.timeIntervalSince(fetchedAt)
+        if age > 3 * 24 * 60 * 60 { return true }
+        if PrayerTimeCalculator.todayDay(from: days, now: now, timeZone: location.timeZone) == nil { return true }
+        // Next month may not be published yet, so do not ask for it more than a few times a day.
+        let lastDay = days.map(\.date).max() ?? .distantPast
+        return lastDay.timeIntervalSince(now) < Self.lookahead - 24 * 60 * 60 && age > 6 * 60 * 60
     }
 }
 
 enum LocationMode: String, Codable, Sendable {
     case automatic
     case manual
-}
-
-enum LocationBrowse: Equatable, Sendable {
-    case provinces
-    case countries
-    case districts
 }
 
 enum LocationName {

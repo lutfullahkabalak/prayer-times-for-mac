@@ -1,163 +1,224 @@
 import SwiftUI
 
+/// One prayer time as a view needs it.
+struct PrayerSlot: Identifiable {
+    let prayer: Prayer
+    let time: String
+    /// Set only for the period that is running now.
+    let active: ActivePrayerState?
+    let hasPassed: Bool
+
+    var id: Prayer { prayer }
+    var isActive: Bool { active != nil }
+
+    func countdown(_ locale: Locale) -> String? {
+        active?.remaining.countdownText(locale: locale)
+    }
+}
+
+/// Progress through the current period.
+struct PeriodProgress: View {
+    let value: Double?
+    var tint: Color
+
+    var body: some View {
+        if let value {
+            ProgressView(value: value)
+                .progressViewStyle(.linear)
+                .controlSize(.small)
+                .tint(tint)
+                .accessibilityHidden(true)
+        }
+    }
+}
+
+/// Current period with its countdown, shown above the plain styles.
+struct CurrentPeriodView: View {
+    let state: ActivePrayerState
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 10) {
+                Image(systemName: state.prayer.systemImage)
+                    .font(.title)
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(state.prayer.tint)
+                    .frame(width: 34)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(state.prayer.localizedName)
+                        .font(.headline)
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Text(state.remaining.countdownText(locale: locale))
+                            .font(.title2.weight(.semibold))
+                            .monospacedDigit()
+                        Text(L10n.text("label.remaining"))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            PeriodProgress(value: state.progress, tint: state.prayer.tint)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: List
+
 struct PrayerListRow: View {
-    let prayer: Prayer
-    let time: String
-    let isActive: Bool
-    let remaining: TimeInterval?
+    let slot: PrayerSlot
 
     var body: some View {
-        HStack(spacing: 8) {
-            Image(systemName: prayer.systemImage)
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(isActive ? Color.accentColor : Color.secondary)
-                .frame(width: 18)
-
-            Text(prayer.localizedName)
-                .font(.system(size: isActive ? 13 : 12, weight: isActive ? .semibold : .medium))
-                .lineLimit(1)
-                .minimumScaleFactor(0.85)
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-            if isActive, let remaining {
-                Text(remaining.countdownText)
-                    .font(.system(size: 11, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-                    .foregroundStyle(Color.accentColor)
-            }
-
-            Text(time)
-                .font(.system(size: isActive ? 13 : 12, weight: .semibold, design: .rounded))
+        HStack(spacing: 10) {
+            Image(systemName: slot.prayer.systemImage)
+                .symbolRenderingMode(.hierarchical)
+                .foregroundStyle(slot.hasPassed ? AnyShapeStyle(.secondary) : AnyShapeStyle(slot.prayer.tint))
+                .frame(width: 20)
+                .accessibilityHidden(true)
+            Text(slot.prayer.localizedName)
+            Spacer(minLength: 8)
+            Text(slot.time)
                 .monospacedDigit()
-                .foregroundStyle(isActive ? .primary : .secondary)
         }
-        .padding(.horizontal, 8)
-        .frame(minHeight: 32)
+        .font(slot.isActive ? .body.weight(.semibold) : .body)
+        .foregroundStyle(slot.hasPassed ? .secondary : .primary)
+        .padding(.horizontal, 10)
+        .frame(height: 30)
         .background {
-            if isActive {
+            if slot.isActive {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(Color.accentColor.opacity(0.12))
+                    .fill(.quaternary)
             }
         }
-        .animation(.easeInOut(duration: 0.25), value: isActive)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(slot.isActive ? .isSelected : [])
     }
 }
 
-struct PrayerSimpleTile: View {
-    let prayer: Prayer
-    let time: String
-    let isActive: Bool
-    let remaining: TimeInterval?
-
-    var body: some View {
-        VStack(spacing: 2) {
-            Image(systemName: prayer.systemImage)
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(isActive ? Color.accentColor : Color.secondary)
-
-            Text(prayer.localizedName)
-                .font(.system(size: 9, weight: isActive ? .semibold : .medium))
-                .lineLimit(1)
-                .minimumScaleFactor(0.55)
-                .foregroundStyle(isActive ? .primary : .secondary)
-
-            Text(time)
-                .font(.system(size: 10, weight: .semibold, design: .rounded))
-                .monospacedDigit()
-                .foregroundStyle(isActive ? .primary : .secondary)
-
-            if isActive, let remaining {
-                Text(remaining.countdownText)
-                    .font(.system(size: 8, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-                    .foregroundStyle(Color.accentColor)
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 4)
-        .padding(.horizontal, 1)
-        .background {
-            if isActive {
-                Color.accentColor.opacity(0.12)
-            }
-        }
-        .animation(.easeInOut(duration: 0.25), value: isActive)
-    }
-}
+// MARK: Boxes
 
 struct PrayerTilesRow: View {
-    let today: DayTimes
-    let isPrayerActive: (Prayer) -> Bool
-    let activeRemaining: (Prayer) -> TimeInterval?
+    let slots: [PrayerSlot]
 
     var body: some View {
-        HStack(spacing: 0) {
-            ForEach(Array(Prayer.allCases.enumerated()), id: \.element.id) { index, prayer in
-                if index > 0 {
-                    Divider()
+        HStack(spacing: 4) {
+            ForEach(slots) { slot in
+                VStack(spacing: 6) {
+                    Text(slot.prayer.localizedName)
+                        .font(.subheadline)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                    Image(systemName: slot.prayer.systemImage)
+                        .font(.title3)
+                        .symbolRenderingMode(.hierarchical)
+                        .foregroundStyle(slot.hasPassed ? AnyShapeStyle(.secondary) : AnyShapeStyle(slot.prayer.tint))
+                        .frame(height: 20)
+                        .accessibilityHidden(true)
+                    Text(slot.time)
+                        .font(.body.weight(slot.isActive ? .semibold : .regular))
+                        .monospacedDigit()
                 }
-
-                PrayerSimpleTile(
-                    prayer: prayer,
-                    time: today.times.time(for: prayer),
-                    isActive: isPrayerActive(prayer),
-                    remaining: activeRemaining(prayer)
-                )
+                .foregroundStyle(slot.hasPassed ? .secondary : .primary)
+                .padding(.vertical, 10)
+                .padding(.horizontal, 2)
+                .frame(maxWidth: .infinity)
+                .background {
+                    if slot.isActive {
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .fill(.quaternary)
+                    }
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(slot.isActive ? .isSelected : [])
             }
         }
-        .fixedSize(horizontal: false, vertical: true)
-        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
     }
 }
 
-struct PrayerGridCell: View {
-    let prayer: Prayer
-    let time: String
-    let isActive: Bool
-    let remaining: TimeInterval?
+// MARK: Cards
 
-    private var palette: SkyPalette {
-        SkyPalette.palette(for: prayer)
-    }
+struct PrayerCard: View {
+    let slot: PrayerSlot
+    @Environment(\.locale) private var locale
 
     var body: some View {
-        ZStack {
-            SkyScene(prayer: prayer, animate: isActive)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        VStack(spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(slot.prayer.localizedName)
+                Spacer(minLength: 8)
+                Text(slot.time).monospacedDigit()
+            }
+            .font(slot.isActive ? .title2.weight(.semibold) : .title3.weight(.medium))
 
-            VStack(spacing: 4) {
-                Image(systemName: prayer.systemImage)
-                    .font(.system(size: isActive ? 20 : 16, weight: .semibold))
-
-                Text(prayer.localizedName)
-                    .font(.system(size: isActive ? 12 : 11, weight: .semibold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.75)
-
-                Text(time)
-                    .font(.system(size: isActive ? 14 : 12, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-
-                if isActive, let remaining {
-                    Text(remaining.countdownText)
-                        .font(.system(size: 11, weight: .bold, design: .rounded))
+            if let state = slot.active, let countdown = slot.countdown(locale) {
+                HStack(spacing: 12) {
+                    PeriodProgress(value: state.progress, tint: .white)
+                        .environment(\.colorScheme, .dark)
+                    Text("\(countdown) \(L10n.text("label.remaining"))")
+                        .font(.callout.weight(.medium))
                         .monospacedDigit()
+                        .fixedSize()
                 }
             }
-            .foregroundStyle(palette.textInk)
-            .shadow(color: palette.textShadow, radius: 2, x: 0, y: 1)
-            .padding(8)
         }
-        .aspectRatio(1, contentMode: .fit)
-        .opacity(isActive ? 1 : 0.45)
-        .saturation(isActive ? 1 : 0.6)
-        .overlay {
-            if isActive {
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .strokeBorder(palette.textInk.opacity(0.65), lineWidth: 1.5)
-                    .shadow(color: palette.textInk.opacity(0.35), radius: 6)
+        .foregroundStyle(.white.opacity(slot.hasPassed ? 0.8 : 1))
+        .shadow(color: .black.opacity(0.35), radius: 1.5, y: 0.5)
+        .padding(.horizontal, 14)
+        .frame(height: slot.isActive ? 84 : 46)
+        // Times that have passed lose color but keep their contrast.
+        .background { SkyScene(prayer: slot.prayer).saturation(slot.hasPassed ? 0.35 : 1) }
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(slot.isActive ? .isSelected : [])
+    }
+}
+
+// MARK: Sky
+
+struct PrayerGridCell: View {
+    let slot: PrayerSlot
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack {
+                Text(slot.prayer.localizedName)
+                    .font(.headline)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                Spacer(minLength: 0)
+            }
+            Text(slot.time)
+                .font(.title2.weight(.semibold))
+                .monospacedDigit()
+            Spacer(minLength: 0)
+            if let countdown = slot.countdown(locale) {
+                Text(countdown)
+                    .font(.callout.weight(.medium))
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                PeriodProgress(value: slot.active?.progress, tint: .white)
+                    .environment(\.colorScheme, .dark)
             }
         }
-        .animation(.easeInOut(duration: 0.25), value: isActive)
+        .foregroundStyle(.white.opacity(slot.hasPassed ? 0.8 : 1))
+        .shadow(color: .black.opacity(0.35), radius: 1.5, y: 0.5)
+        .padding(12)
+        .frame(height: 116)
+        // Times that have passed lose color but keep their contrast.
+        .background { SkyScene(prayer: slot.prayer).saturation(slot.hasPassed ? 0.35 : 1) }
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay {
+            if slot.isActive {
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .strokeBorder(.white.opacity(0.7), lineWidth: 1.5)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(slot.isActive ? .isSelected : [])
     }
 }

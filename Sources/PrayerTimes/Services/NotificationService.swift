@@ -1,137 +1,133 @@
+import AppKit
 import Foundation
-import ServiceManagement
 import UserNotifications
-
-@MainActor
-enum LaunchAtLogin {
-    static var isEnabled: Bool {
-        get { SettingsStore.launchAtLogin }
-        set {
-            SettingsStore.launchAtLogin = newValue
-            updateRegistration(enabled: newValue)
-        }
-    }
-
-    static func syncWithStoredPreference() {
-        updateRegistration(enabled: SettingsStore.launchAtLogin)
-    }
-
-    private static func updateRegistration(enabled: Bool) {
-        do {
-            if enabled {
-                try SMAppService.mainApp.register()
-            } else {
-                try SMAppService.mainApp.unregister()
-            }
-        } catch {
-            // Launch at login may fail without proper code signing in dev builds.
-        }
-    }
-}
 
 @MainActor
 final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
     static let shared = NotificationService()
+
+    /// The system keeps at most 64 pending requests.
+    private static let limit = 60
+    private var generation = 0
 
     private override init() {
         super.init()
         UNUserNotificationCenter.current().delegate = self
     }
 
+    @discardableResult
     func requestAuthorization() async -> Bool {
-        do {
-            return try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
-        } catch {
-            return false
+        (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+    }
+
+    func isDenied() async -> Bool {
+        await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .denied
+    }
+
+    func openSystemSettings() {
+        let id = Bundle.main.bundleIdentifier ?? ""
+        if let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=\(id)") {
+            NSWorkspace.shared.open(url)
         }
     }
 
+    /// Replaces all pending notifications. If called again while running, only the latest call finishes.
     func reschedule(with cache: CachedPrayerData?) async {
+        generation += 1
+        let current = generation
         let center = UNUserNotificationCenter.current()
         center.removeAllPendingNotificationRequests()
 
         guard SettingsStore.notificationsEnabled, let cache else { return }
 
-        let timeZone = cache.location.timeZone
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = timeZone
-
-        let now = Date()
-        let preferences = SettingsStore.notificationPreferences
-        var scheduled = 0
-        let limit = 60
-
-        for day in cache.days.sorted(by: { $0.date < $1.date }) {
-            let dayStart = calendar.startOfDay(for: day.date)
-            for prayer in Prayer.notifiablePrayers {
-                let pref = preferences[prayer.rawValue] ?? .makeDefault()
-                guard pref.enabled else { continue }
-
-                guard let boundary = PrayerTimeCalculator.parseTime(day.times.time(for: prayer), on: dayStart, timeZone: timeZone),
-                      boundary > now else { continue }
-
-                if pref.notifyAtTime {
-                    await schedule(
-                        id: "prayer-\(prayer.rawValue)-\(Int(boundary.timeIntervalSince1970))",
-                        title: L10n.format("notification.prayer_title", prayer.localizedName),
-                        body: L10n.text("notification.prayer_body"),
-                        date: boundary,
-                        center: center
-                    )
-                    scheduled += 1
-                    if scheduled >= limit { return }
-                }
-
-                if pref.preAlertEnabled {
-                    let minutes = PrayerNotificationPreference.clampedMinutes(pref.preAlertMinutes)
-                    let alertDate = boundary.addingTimeInterval(-Double(minutes * 60))
-                    if alertDate > now {
-                        await schedule(
-                            id: "pre-\(prayer.rawValue)-\(Int(boundary.timeIntervalSince1970))",
-                            title: L10n.format("notification.pre_alert_title", prayer.localizedName),
-                            body: L10n.format("notification.pre_alert_body", minutes),
-                            date: alertDate,
-                            center: center
-                        )
-                        scheduled += 1
-                        if scheduled >= limit { return }
-                    }
-                }
-            }
+        let alerts = Self.alerts(
+            days: cache.days,
+            timeZone: cache.location.timeZone,
+            preferences: SettingsStore.notificationPreferences,
+            now: Date()
+        )
+        for alert in alerts.prefix(Self.limit) {
+            guard current == generation else { return }
+            await schedule(alert, center: center)
         }
     }
 
-    private func schedule(
-        id: String,
-        title: String,
-        body: String,
-        date: Date,
-        center: UNUserNotificationCenter
-    ) async {
+    struct Alert: Equatable, Sendable {
+        let prayer: Prayer
+        let date: Date
+        /// `nil` for the notification at the time itself.
+        let minutesBefore: Int?
+    }
+
+    nonisolated static func alerts(
+        days: [DayTimes],
+        timeZone: TimeZone,
+        preferences: [String: PrayerNotificationPreference],
+        now: Date
+    ) -> [Alert] {
+        var alerts: [Alert] = []
+        for day in days {
+            let dayStart = day.startOfDay(in: timeZone)
+            for prayer in Prayer.notifiablePrayers {
+                let pref = preferences[prayer.rawValue] ?? .makeDefault()
+                guard pref.enabled,
+                      let time = PrayerTimeCalculator.parseTime(day.times.time(for: prayer), on: dayStart, timeZone: timeZone)
+                else { continue }
+
+                if pref.notifyAtTime {
+                    alerts.append(Alert(prayer: prayer, date: time, minutesBefore: nil))
+                }
+                if pref.preAlertEnabled {
+                    let minutes = PrayerNotificationPreference.clampedMinutes(pref.preAlertMinutes)
+                    alerts.append(Alert(prayer: prayer, date: time.addingTimeInterval(-Double(minutes * 60)), minutesBefore: minutes))
+                }
+            }
+        }
+        return alerts.filter { $0.date > now }.sorted { $0.date < $1.date }
+    }
+
+    private func schedule(_ alert: Alert, center: UNUserNotificationCenter) async {
         // Use time-interval triggers (absolute fire date) instead of calendar
         // components — UNCalendarNotificationTrigger can fire ~1 minute late.
-        let interval = date.timeIntervalSinceNow
+        let interval = alert.date.timeIntervalSinceNow
         guard interval > 0 else { return }
 
+        let name = alert.prayer.localizedName
         let content = UNMutableNotificationContent()
-        content.title = title
-        content.body = body
+        if let minutes = alert.minutesBefore {
+            content.title = L10n.format("notification.pre_alert_title", name)
+            content.body = L10n.format("notification.pre_alert_body", minutes)
+        } else {
+            content.title = L10n.format("notification.prayer_title", name)
+            // Sunrise ends the morning prayer time; it is not itself a time to pray.
+            content.body = L10n.text(alert.prayer == .gunes ? "notification.sunrise_body" : "notification.prayer_body")
+        }
         content.sound = .default
         content.interruptionLevel = .timeSensitive
 
-        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)
-        let request = UNNotificationRequest(identifier: id, content: content, trigger: trigger)
+        let kind = alert.minutesBefore == nil ? "prayer" : "pre"
+        let request = UNNotificationRequest(
+            identifier: "\(kind)-\(alert.prayer.rawValue)-\(Int(alert.date.timeIntervalSince1970))",
+            content: content,
+            trigger: UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)
+        )
         try? await center.add(request)
     }
 
     nonisolated func userNotificationCenter(
         _ center: UNUserNotificationCenter,
-        willPresent notification: UNNotification
-    ) async -> UNNotificationPresentationOptions {
-        [.banner, .sound, .list]
+        willPresent notification: UNNotification,
+        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        completionHandler([.banner, .sound, .list])
     }
-}
 
-extension Notification.Name {
-    static let openSettings = Notification.Name("openSettings")
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
+        Task { @MainActor in MenuBarController.shared.showPanelOrSettings() }
+        completionHandler()
+    }
 }

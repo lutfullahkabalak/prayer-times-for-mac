@@ -14,33 +14,25 @@ final class AppCoordinator {
         guard !didBootstrap else { return }
         didBootstrap = true
 
-        LaunchAtLogin.syncWithStoredPreference()
-        _ = await NotificationService.shared.requestAuthorization()
+        store.onTimesUpdated = { [store] in
+            await NotificationService.shared.reschedule(with: store.cache)
+        }
 
-        store.start()
-
-        LanguageManager.shared.reload()
-
+        // Show times first; permission questions follow once the app is already useful.
         if SettingsStore.savedLocation == nil {
             SettingsStore.savedLocation = SavedLocation.istanbul
             SettingsStore.locationMode = .automatic
-            await store.refresh(force: true)
-            MenuBarController.shared.refresh()
         }
+        store.start()
+        await store.refresh(force: store.cache == nil)
 
         if SettingsStore.locationMode == .automatic {
             await refreshAutomaticLocation()
         }
-        await store.refresh(force: store.cache == nil)
 
-        if store.cache == nil {
-            await store.refresh(force: true)
+        if SettingsStore.notificationsEnabled {
+            await NotificationService.shared.requestAuthorization()
         }
-
-        await NotificationService.shared.reschedule(with: store.cache)
-    }
-
-    func handlePrayerTimesUpdated() async {
         await NotificationService.shared.reschedule(with: store.cache)
     }
 
@@ -52,17 +44,21 @@ final class AppCoordinator {
             await refreshAutomaticLocation(reportErrors: false, ignoreRecentFix: true)
         }
         await store.refresh(force: false)
+        await NotificationService.shared.reschedule(with: store.cache)
     }
 
-    private func refreshAutomaticLocation(reportErrors: Bool = true, ignoreRecentFix: Bool = false) async {
+    @discardableResult
+    func refreshAutomaticLocation(reportErrors: Bool = true, ignoreRecentFix: Bool = false) async -> SavedLocation? {
         guard let resolved = await locationResolver.resolveAutomaticLocation(
             reportErrors: reportErrors,
             ignoreRecentFix: ignoreRecentFix
-        ) else { return }
-        let withTZ = await locationResolver.resolveTimeZone(for: resolved)
-        guard withTZ != SettingsStore.savedLocation else { return }
-        await store.applyLocation(withTZ)
-        MenuBarController.shared.refresh()
-        await NotificationService.shared.reschedule(with: store.cache)
+        ) else { return nil }
+        let location = await locationResolver.resolveTimeZone(for: resolved)
+        // Someone may have picked a place by hand while the search was running.
+        guard SettingsStore.locationMode == .automatic else { return nil }
+        if location != SettingsStore.savedLocation || store.cache == nil {
+            await store.applyLocation(location)
+        }
+        return location
     }
 }

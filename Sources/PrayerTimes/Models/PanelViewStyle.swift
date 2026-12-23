@@ -17,6 +17,15 @@ enum PanelViewStyle: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    var systemImage: String {
+        switch self {
+        case .cards: "rectangle.grid.1x2"
+        case .list: "list.bullet"
+        case .tiles: "rectangle.split.3x1"
+        case .grid: "square.grid.3x2"
+        }
+    }
+
     static func from(storageValue: String?) -> PanelViewStyle {
         guard let storageValue, let style = PanelViewStyle(rawValue: storageValue) else {
             return .cards

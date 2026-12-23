@@ -7,36 +7,86 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		028CF7DD84AC0905356A9633 /* SnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8CEE958B021929409FF7B12 /* SnapshotTests.swift */; };
+		031768D33A130848D88E8DAC /* SessionLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BF2B694A851E99FF3135016 /* SessionLog.swift */; };
 		059278EA14F881A7D1BC6EAB /* CountryNameMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48A6B6A74148ED872D098E23 /* CountryNameMapper.swift */; };
+		0A00812F355F2F314A318FEB /* LaunchAtLogin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BE6DCE0249AD291B40FEE78 /* LaunchAtLogin.swift */; };
 		0BD620365F159318F6448BB5 /* PrayerTimeCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36A96C903CFB820FBCF35A2F /* PrayerTimeCalculator.swift */; };
 		0FCE632AF8728FEAEE10794E /* PanelViewStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C7D27FC3ACE01198A22B753 /* PanelViewStyle.swift */; };
-		1229C7F19462293C61DFDB08 /* MenuBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A95A96101C5C6D6E94F394EF /* MenuBarLabel.swift */; };
+		127DF25219A9A60D329265E0 /* LocationSettingsPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08F56A53B27EA96D774B1593 /* LocationSettingsPane.swift */; };
 		14C57D6803B539C5B99E51BB /* PanelLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72600AD70D5257C58626736D /* PanelLayout.swift */; };
+		14CBBA933FF654C73F0CB5A1 /* UpdateController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9A0633E036ABB439549E86 /* UpdateController.swift */; };
 		15AD578FA99C7DE27F292831 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45BFBE654455C7DE03627DF0 /* AppLanguage.swift */; };
+		1E7BEE5EC862513F3079E12D /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 2E753F68B00E358B275C86C0 /* InfoPlist.xcstrings */; };
+		1F3A6439C626A48F6ECEB95A /* LocationSettingsPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08F56A53B27EA96D774B1593 /* LocationSettingsPane.swift */; };
 		20C67D2E365FCD96BDDD03CD /* MenuBarDisplayStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE0E11D661F43E197755CC8 /* MenuBarDisplayStyle.swift */; };
+		2399B0F03CFD517F745C0DF9 /* LocationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDEA177C2EF541EA6F7E5FA0 /* LocationModels.swift */; };
 		24039ED535695230AF0A7AB7 /* Prayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 985E37F1D1C401A8B02A87D5 /* Prayer.swift */; };
+		25E64E4D8C75FA5D23B95F10 /* PrayerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF74F0B18D1E6E76F7469E72 /* PrayerStore.swift */; };
+		2F1F92943D5E561C8488B60A /* SessionLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BF2B694A851E99FF3135016 /* SessionLog.swift */; };
 		317FBA36CB0564F0BB819333 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F30037F7625B717DBFEB4C17 /* Localizable.xcstrings */; };
-		331C3494B34EF98698A1013B /* PrayerTimesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1651E2F67BBA78907E81BD9 /* PrayerTimesApp.swift */; };
+		347DCB62F3ED2A75B45C7B85 /* PrayerTimesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F16675EB8539CB45A390BC35 /* PrayerTimesApp.swift */; };
+		3582D69629ADFE38D1CB4D98 /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CBEA9029B8ABEBA333BEB61 /* SettingsWindowController.swift */; };
 		35919089BA552FEE6906EB04 /* UpdateController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9A0633E036ABB439549E86 /* UpdateController.swift */; };
 		370BE18382819A9F73FBA2C3 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F68268263EA26E2D13E952D /* NotificationService.swift */; };
-		5878EDD2E031EEFC0F40203E /* LocationSettingsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F83E1D3F6696FB485122050 /* LocationSettingsSection.swift */; };
+		3744B4CC40A8A9083FE18AFB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 53935ED6766D9427B08FE880 /* Assets.xcassets */; };
+		3971B71A22E32714009E10BE /* PrayerTimeCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36A96C903CFB820FBCF35A2F /* PrayerTimeCalculator.swift */; };
+		3B3C15B8073750017C60AFDD /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7862DD6B94F3C242588130C3 /* AppDelegate.swift */; };
+		3CA0C456BD67EAE0E0FEB22D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E1ABAEEEBA05ECF7D73400D8 /* PrivacyInfo.xcprivacy */; };
+		3E8AE12C245E5714A96E6BCD /* PanelViewStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C7D27FC3ACE01198A22B753 /* PanelViewStyle.swift */; };
+		427A441E1DA437ACEB25CA0C /* BehaviorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5471B63B8C74ED3987A15CE6 /* BehaviorTests.swift */; };
+		4BA49B6A0739A0EB42E9BBB1 /* CountryNameMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48A6B6A74148ED872D098E23 /* CountryNameMapper.swift */; };
+		562D58AED6880EF7E4B0279F /* MenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FDF0D37CB40C81516D038E5 /* MenuBarController.swift */; };
+		56D4E9442D4ED7ED83F27670 /* RTLHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF8CFDBEC84EB36796F9B115 /* RTLHelper.swift */; };
+		583587BDDB5C0574A5C15207 /* PrayerCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38B3148C43119E7BDA22CE24 /* PrayerCache.swift */; };
 		5AD37E38E0DDFE9295D28766 /* PanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D05A06A156EB204E479239AE /* PanelView.swift */; };
+		5AF373EA740E0BDBD8C6C8AA /* GeneralSettingsPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4838322781F849708CE6A47A /* GeneralSettingsPane.swift */; };
 		5C09740422500F7AF967C6EE /* LocationResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB97AC44AA05F2D12B27D15E /* LocationResolver.swift */; };
+		5D17FABA61D6CCDECD85E029 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F68268263EA26E2D13E952D /* NotificationService.swift */; };
+		67A4FF186673FE08BC3B5F49 /* LanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B98D3F7C6E3046B4F8847E1F /* LanguageManager.swift */; };
+		6E1A7901C0F615A34E55351A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7862DD6B94F3C242588130C3 /* AppDelegate.swift */; };
 		750F4700991E19BDAF2D9112 /* MenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FDF0D37CB40C81516D038E5 /* MenuBarController.swift */; };
+		75C7F13EA61902648CA29375 /* NotificationSettingsPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0D86977D0C2A8BB8B2310E /* NotificationSettingsPane.swift */; };
 		764B0401A4DBD3A2CB1BB6D5 /* LanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B98D3F7C6E3046B4F8847E1F /* LanguageManager.swift */; };
+		7BDAEF141E846CF1F883067E /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 4897E6D3F788373EDD25161D /* AppIcon.icon */; };
+		7BE23FE0ED884548AFADD752 /* PrayerStyleViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B32EEC92731EF564D25BA0 /* PrayerStyleViews.swift */; };
 		8247367A9C1445E30292F43A /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = A484ACDFE05454F4BC03916E /* Sparkle */; };
+		8265A2EA7D57A1AB642C847A /* StabilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CBFC48B7FDE367A4DBE5347 /* StabilityTests.swift */; };
+		84A993ADFCAE5A414CFBEF1B /* LocationResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB97AC44AA05F2D12B27D15E /* LocationResolver.swift */; };
+		8579885E128751098E321586 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E1ABAEEEBA05ECF7D73400D8 /* PrivacyInfo.xcprivacy */; };
+		88C833C34D56F721E6C550AB /* AboutPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5583E1B87DEA5EAD032D34DC /* AboutPane.swift */; };
+		94AD629387D301CF4F755C49 /* CountryAliases.json in Resources */ = {isa = PBXBuildFile; fileRef = 8027D2E0C9F4276C7A04060E /* CountryAliases.json */; };
 		94D7EA93FE2A2B06B8FD8F77 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 53935ED6766D9427B08FE880 /* Assets.xcassets */; };
+		9E40EE5B39382D92B5D4D0CB /* PanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D05A06A156EB204E479239AE /* PanelView.swift */; };
+		9F1A9F94B885EBE4FB39E6DA /* AppMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6094A256A8BE94FA75C906AB /* AppMenu.swift */; };
+		9F1D05668739A68111E5B988 /* GeneralSettingsPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4838322781F849708CE6A47A /* GeneralSettingsPane.swift */; };
 		9F75415A0912692A6E7B6C0A /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73D7D565C4290F9643314889 /* L10n.swift */; };
+		A140300608C218170AF12B60 /* MenuBarDisplayStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE0E11D661F43E197755CC8 /* MenuBarDisplayStyle.swift */; };
 		A4C2C61CD3D73156061EF769 /* PrayerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF74F0B18D1E6E76F7469E72 /* PrayerStore.swift */; };
 		A4E0C3BD0768A0D9A673A78D /* SkyScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB2A5DC61908B2FA08EDCF71 /* SkyScene.swift */; };
+		A5C7B9D993E0945892345540 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AD7B2AB81C6D11FA420B0D7 /* AppCoordinator.swift */; };
+		AB2561AAF8E928B09E290D84 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73D7D565C4290F9643314889 /* L10n.swift */; };
 		AD9FF5FEF59781A31F22A012 /* PrayerCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38B3148C43119E7BDA22CE24 /* PrayerCache.swift */; };
 		ADA75690A194C7B6363707A2 /* CountryAliases.json in Resources */ = {isa = PBXBuildFile; fileRef = 8027D2E0C9F4276C7A04060E /* CountryAliases.json */; };
+		AFB744B1461004CE7AE3E935 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 2E753F68B00E358B275C86C0 /* InfoPlist.xcstrings */; };
 		AFC2FEF747CA7CF73DA76B89 /* PrayerTimesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18B28E14A0E5ECD704CB1F58 /* PrayerTimesTests.swift */; };
+		B4ECD39DE1BA80C2EA8E1BE5 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F30037F7625B717DBFEB4C17 /* Localizable.xcstrings */; };
+		B6DA929B07E341C28A493989 /* LaunchAtLogin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BE6DCE0249AD291B40FEE78 /* LaunchAtLogin.swift */; };
+		BD524E85207E5B2AC46B4347 /* DiyanetAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F2E79C5D4FC2C85A0ACBA41 /* DiyanetAPI.swift */; };
+		BFFE38CE9083D3CFDA062C84 /* AppMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6094A256A8BE94FA75C906AB /* AppMenu.swift */; };
+		C01D4943942F83E3912C6232 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 4897E6D3F788373EDD25161D /* AppIcon.icon */; };
+		C171BF98A5C296726CCA9929 /* AboutPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5583E1B87DEA5EAD032D34DC /* AboutPane.swift */; };
+		C1918980918707433CB22C73 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45BFBE654455C7DE03627DF0 /* AppLanguage.swift */; };
 		C23BD066F47EA656F5F786D7 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AD7B2AB81C6D11FA420B0D7 /* AppCoordinator.swift */; };
+		C3304B1CD14C7D11A32CC597 /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CBEA9029B8ABEBA333BEB61 /* SettingsWindowController.swift */; };
 		C66404DAE638ACF13CAC7450 /* RTLHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF8CFDBEC84EB36796F9B115 /* RTLHelper.swift */; };
+		CEADE09E1EDB86111BFDBF83 /* NotificationSettingsPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0D86977D0C2A8BB8B2310E /* NotificationSettingsPane.swift */; };
+		D22BC37E0BBC19973C687101 /* PrayerTimesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F16675EB8539CB45A390BC35 /* PrayerTimesApp.swift */; };
+		D365506DDD158D96F179FB2D /* PanelLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72600AD70D5257C58626736D /* PanelLayout.swift */; };
 		D8C92485ECE62B3BC84F8B1E /* LocationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDEA177C2EF541EA6F7E5FA0 /* LocationModels.swift */; };
+		DDE251DCA6BC6BD46F458B3B /* Prayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 985E37F1D1C401A8B02A87D5 /* Prayer.swift */; };
 		E130D6531CB4C22525E6F3F1 /* DiyanetAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F2E79C5D4FC2C85A0ACBA41 /* DiyanetAPI.swift */; };
-		E8D8767A847D5C3D8D16EFDF /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2B8EC2A637D6DFCB1A3728F /* AppDelegate.swift */; };
+		E47A572403129438C52363D7 /* SkyScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB2A5DC61908B2FA08EDCF71 /* SkyScene.swift */; };
 		EFBE2BCE7FEA5DB0EB36004C /* PrayerStyleViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B32EEC92731EF564D25BA0 /* PrayerStyleViews.swift */; };
 /* End PBXBuildFile section */
 
@@ -51,37 +101,50 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		0F83E1D3F6696FB485122050 /* LocationSettingsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSettingsSection.swift; sourceTree = "<group>"; };
+		08F56A53B27EA96D774B1593 /* LocationSettingsPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSettingsPane.swift; sourceTree = "<group>"; };
 		18B28E14A0E5ECD704CB1F58 /* PrayerTimesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimesTests.swift; sourceTree = "<group>"; };
+		1BF2B694A851E99FF3135016 /* SessionLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionLog.swift; sourceTree = "<group>"; };
+		1C0D86977D0C2A8BB8B2310E /* NotificationSettingsPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsPane.swift; sourceTree = "<group>"; };
 		2A9A0633E036ABB439549E86 /* UpdateController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateController.swift; sourceTree = "<group>"; };
+		2BE6DCE0249AD291B40FEE78 /* LaunchAtLogin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLogin.swift; sourceTree = "<group>"; };
+		2E753F68B00E358B275C86C0 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		36A96C903CFB820FBCF35A2F /* PrayerTimeCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimeCalculator.swift; sourceTree = "<group>"; };
 		38B3148C43119E7BDA22CE24 /* PrayerCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerCache.swift; sourceTree = "<group>"; };
+		3CBFC48B7FDE367A4DBE5347 /* StabilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StabilityTests.swift; sourceTree = "<group>"; };
 		3FDF0D37CB40C81516D038E5 /* MenuBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarController.swift; sourceTree = "<group>"; };
 		45BFBE654455C7DE03627DF0 /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
+		4838322781F849708CE6A47A /* GeneralSettingsPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsPane.swift; sourceTree = "<group>"; };
+		4897E6D3F788373EDD25161D /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		48A6B6A74148ED872D098E23 /* CountryNameMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountryNameMapper.swift; sourceTree = "<group>"; };
+		4CBEA9029B8ABEBA333BEB61 /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
 		4F2E79C5D4FC2C85A0ACBA41 /* DiyanetAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiyanetAPI.swift; sourceTree = "<group>"; };
 		53935ED6766D9427B08FE880 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5471B63B8C74ED3987A15CE6 /* BehaviorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BehaviorTests.swift; sourceTree = "<group>"; };
+		5583E1B87DEA5EAD032D34DC /* AboutPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutPane.swift; sourceTree = "<group>"; };
 		5C7D27FC3ACE01198A22B753 /* PanelViewStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelViewStyle.swift; sourceTree = "<group>"; };
+		6094A256A8BE94FA75C906AB /* AppMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMenu.swift; sourceTree = "<group>"; };
 		6F68268263EA26E2D13E952D /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		72600AD70D5257C58626736D /* PanelLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelLayout.swift; sourceTree = "<group>"; };
 		73D7D565C4290F9643314889 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		7862DD6B94F3C242588130C3 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		7BF97CDD9BF398B273023FAD /* PrayerTimes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PrayerTimes.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8027D2E0C9F4276C7A04060E /* CountryAliases.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = CountryAliases.json; sourceTree = "<group>"; };
 		985E37F1D1C401A8B02A87D5 /* Prayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Prayer.swift; sourceTree = "<group>"; };
 		9AD7B2AB81C6D11FA420B0D7 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
-		A1651E2F67BBA78907E81BD9 /* PrayerTimesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimesApp.swift; sourceTree = "<group>"; };
+		9F83C2D40926BA8FE290FE15 /* PrayerTimesAppStore.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PrayerTimesAppStore.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2B32EEC92731EF564D25BA0 /* PrayerStyleViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerStyleViews.swift; sourceTree = "<group>"; };
-		A95A96101C5C6D6E94F394EF /* MenuBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarLabel.swift; sourceTree = "<group>"; };
+		A8CEE958B021929409FF7B12 /* SnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotTests.swift; sourceTree = "<group>"; };
 		AB2A5DC61908B2FA08EDCF71 /* SkyScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkyScene.swift; sourceTree = "<group>"; };
 		AB97AC44AA05F2D12B27D15E /* LocationResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationResolver.swift; sourceTree = "<group>"; };
 		AFE0E11D661F43E197755CC8 /* MenuBarDisplayStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarDisplayStyle.swift; sourceTree = "<group>"; };
-		B2B8EC2A637D6DFCB1A3728F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		B98D3F7C6E3046B4F8847E1F /* LanguageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageManager.swift; sourceTree = "<group>"; };
 		BF74F0B18D1E6E76F7469E72 /* PrayerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerStore.swift; sourceTree = "<group>"; };
 		CDEA177C2EF541EA6F7E5FA0 /* LocationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationModels.swift; sourceTree = "<group>"; };
 		CED6B1E68717D7242FD3EA8D /* PrayerTimesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PrayerTimesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D05A06A156EB204E479239AE /* PanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelView.swift; sourceTree = "<group>"; };
+		E1ABAEEEBA05ECF7D73400D8 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		EF8CFDBEC84EB36796F9B115 /* RTLHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTLHelper.swift; sourceTree = "<group>"; };
+		F16675EB8539CB45A390BC35 /* PrayerTimesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimesApp.swift; sourceTree = "<group>"; };
 		F30037F7625B717DBFEB4C17 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -113,10 +176,23 @@
 			path = Sources;
 			sourceTree = "<group>";
 		};
+		16CDC871DF8F2BD04BFA81CB /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				5583E1B87DEA5EAD032D34DC /* AboutPane.swift */,
+				4838322781F849708CE6A47A /* GeneralSettingsPane.swift */,
+				08F56A53B27EA96D774B1593 /* LocationSettingsPane.swift */,
+				1C0D86977D0C2A8BB8B2310E /* NotificationSettingsPane.swift */,
+				4CBEA9029B8ABEBA333BEB61 /* SettingsWindowController.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
 		2055FBADAC4DCF5149CCB6F6 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				7BF97CDD9BF398B273023FAD /* PrayerTimes.app */,
+				9F83C2D40926BA8FE290FE15 /* PrayerTimesAppStore.app */,
 				CED6B1E68717D7242FD3EA8D /* PrayerTimesTests.xctest */,
 			);
 			name = Products;
@@ -133,6 +209,16 @@
 				36A96C903CFB820FBCF35A2F /* PrayerTimeCalculator.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		38B54723D29C373479BC9C64 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				7862DD6B94F3C242588130C3 /* AppDelegate.swift */,
+				6094A256A8BE94FA75C906AB /* AppMenu.swift */,
+				F16675EB8539CB45A390BC35 /* PrayerTimesApp.swift */,
+			);
+			path = App;
 			sourceTree = "<group>";
 		};
 		42C3F86F92E600251C6D1EA6 = {
@@ -156,12 +242,11 @@
 		82879CBF59D54C6D3C2023D3 /* PrayerTimes */ = {
 			isa = PBXGroup;
 			children = (
+				38B54723D29C373479BC9C64 /* App */,
 				057AE5ED12BFB346A6FFF7B0 /* Art */,
 				2AFF6F460C8197FB3C29B47E /* Models */,
 				C56CBCE9FB5C212D5BB42C88 /* Services */,
 				D1ABEC6B47D658CEA5A658CB /* Views */,
-				B2B8EC2A637D6DFCB1A3728F /* AppDelegate.swift */,
-				A1651E2F67BBA78907E81BD9 /* PrayerTimesApp.swift */,
 			);
 			path = PrayerTimes;
 			sourceTree = "<group>";
@@ -174,6 +259,7 @@
 				4F2E79C5D4FC2C85A0ACBA41 /* DiyanetAPI.swift */,
 				73D7D565C4290F9643314889 /* L10n.swift */,
 				B98D3F7C6E3046B4F8847E1F /* LanguageManager.swift */,
+				2BE6DCE0249AD291B40FEE78 /* LaunchAtLogin.swift */,
 				AB97AC44AA05F2D12B27D15E /* LocationResolver.swift */,
 				3FDF0D37CB40C81516D038E5 /* MenuBarController.swift */,
 				6F68268263EA26E2D13E952D /* NotificationService.swift */,
@@ -181,6 +267,7 @@
 				38B3148C43119E7BDA22CE24 /* PrayerCache.swift */,
 				BF74F0B18D1E6E76F7469E72 /* PrayerStore.swift */,
 				EF8CFDBEC84EB36796F9B115 /* RTLHelper.swift */,
+				1BF2B694A851E99FF3135016 /* SessionLog.swift */,
 				2A9A0633E036ABB439549E86 /* UpdateController.swift */,
 			);
 			path = Services;
@@ -189,7 +276,10 @@
 		D1AAE089EDD3B60D822D3B31 /* PrayerTimesTests */ = {
 			isa = PBXGroup;
 			children = (
+				5471B63B8C74ED3987A15CE6 /* BehaviorTests.swift */,
 				18B28E14A0E5ECD704CB1F58 /* PrayerTimesTests.swift */,
+				A8CEE958B021929409FF7B12 /* SnapshotTests.swift */,
+				3CBFC48B7FDE367A4DBE5347 /* StabilityTests.swift */,
 			);
 			path = PrayerTimesTests;
 			sourceTree = "<group>";
@@ -197,8 +287,7 @@
 		D1ABEC6B47D658CEA5A658CB /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				0F83E1D3F6696FB485122050 /* LocationSettingsSection.swift */,
-				A95A96101C5C6D6E94F394EF /* MenuBarLabel.swift */,
+				16CDC871DF8F2BD04BFA81CB /* Settings */,
 				D05A06A156EB204E479239AE /* PanelView.swift */,
 				A2B32EEC92731EF564D25BA0 /* PrayerStyleViews.swift */,
 			);
@@ -208,9 +297,12 @@
 		DFD037B95115EAA3880B1CE2 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				4897E6D3F788373EDD25161D /* AppIcon.icon */,
 				53935ED6766D9427B08FE880 /* Assets.xcassets */,
 				8027D2E0C9F4276C7A04060E /* CountryAliases.json */,
+				2E753F68B00E358B275C86C0 /* InfoPlist.xcstrings */,
 				F30037F7625B717DBFEB4C17 /* Localizable.xcstrings */,
+				E1ABAEEEBA05ECF7D73400D8 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -236,6 +328,24 @@
 			);
 			productName = PrayerTimes;
 			productReference = 7BF97CDD9BF398B273023FAD /* PrayerTimes.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C38741439BE8F23FD4229194 /* PrayerTimesAppStore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0BE13884047E3E67A91F14BB /* Build configuration list for PBXNativeTarget "PrayerTimesAppStore" */;
+			buildPhases = (
+				7FE5A1107F4B35864B1EA8DC /* Sources */,
+				E81DF3C5C4F53D54A2624F7C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PrayerTimesAppStore;
+			packageProductDependencies = (
+			);
+			productName = PrayerTimesAppStore;
+			productReference = 9F83C2D40926BA8FE290FE15 /* PrayerTimesAppStore.app */;
 			productType = "com.apple.product-type.application";
 		};
 		D4BB03ECBBA2C0DE7636DF93 /* PrayerTimesTests */ = {
@@ -269,6 +379,10 @@
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
+					C38741439BE8F23FD4229194 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
 					D4BB03ECBBA2C0DE7636DF93 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
@@ -293,6 +407,7 @@
 			projectRoot = "";
 			targets = (
 				A7AF3D97B7437B9E421E9061 /* PrayerTimes */,
+				C38741439BE8F23FD4229194 /* PrayerTimesAppStore */,
 				D4BB03ECBBA2C0DE7636DF93 /* PrayerTimesTests */,
 			);
 		};
@@ -303,20 +418,78 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C01D4943942F83E3912C6232 /* AppIcon.icon in Resources */,
 				94D7EA93FE2A2B06B8FD8F77 /* Assets.xcassets in Resources */,
 				ADA75690A194C7B6363707A2 /* CountryAliases.json in Resources */,
+				AFB744B1461004CE7AE3E935 /* InfoPlist.xcstrings in Resources */,
 				317FBA36CB0564F0BB819333 /* Localizable.xcstrings in Resources */,
+				8579885E128751098E321586 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E81DF3C5C4F53D54A2624F7C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7BDAEF141E846CF1F883067E /* AppIcon.icon in Resources */,
+				3744B4CC40A8A9083FE18AFB /* Assets.xcassets in Resources */,
+				94AD629387D301CF4F755C49 /* CountryAliases.json in Resources */,
+				1E7BEE5EC862513F3079E12D /* InfoPlist.xcstrings in Resources */,
+				B4ECD39DE1BA80C2EA8E1BE5 /* Localizable.xcstrings in Resources */,
+				3CA0C456BD67EAE0E0FEB22D /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		7FE5A1107F4B35864B1EA8DC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C171BF98A5C296726CCA9929 /* AboutPane.swift in Sources */,
+				A5C7B9D993E0945892345540 /* AppCoordinator.swift in Sources */,
+				6E1A7901C0F615A34E55351A /* AppDelegate.swift in Sources */,
+				C1918980918707433CB22C73 /* AppLanguage.swift in Sources */,
+				9F1A9F94B885EBE4FB39E6DA /* AppMenu.swift in Sources */,
+				4BA49B6A0739A0EB42E9BBB1 /* CountryNameMapper.swift in Sources */,
+				BD524E85207E5B2AC46B4347 /* DiyanetAPI.swift in Sources */,
+				9F1D05668739A68111E5B988 /* GeneralSettingsPane.swift in Sources */,
+				AB2561AAF8E928B09E290D84 /* L10n.swift in Sources */,
+				67A4FF186673FE08BC3B5F49 /* LanguageManager.swift in Sources */,
+				0A00812F355F2F314A318FEB /* LaunchAtLogin.swift in Sources */,
+				2399B0F03CFD517F745C0DF9 /* LocationModels.swift in Sources */,
+				84A993ADFCAE5A414CFBEF1B /* LocationResolver.swift in Sources */,
+				1F3A6439C626A48F6ECEB95A /* LocationSettingsPane.swift in Sources */,
+				562D58AED6880EF7E4B0279F /* MenuBarController.swift in Sources */,
+				A140300608C218170AF12B60 /* MenuBarDisplayStyle.swift in Sources */,
+				5D17FABA61D6CCDECD85E029 /* NotificationService.swift in Sources */,
+				75C7F13EA61902648CA29375 /* NotificationSettingsPane.swift in Sources */,
+				D365506DDD158D96F179FB2D /* PanelLayout.swift in Sources */,
+				9E40EE5B39382D92B5D4D0CB /* PanelView.swift in Sources */,
+				3E8AE12C245E5714A96E6BCD /* PanelViewStyle.swift in Sources */,
+				DDE251DCA6BC6BD46F458B3B /* Prayer.swift in Sources */,
+				583587BDDB5C0574A5C15207 /* PrayerCache.swift in Sources */,
+				25E64E4D8C75FA5D23B95F10 /* PrayerStore.swift in Sources */,
+				7BE23FE0ED884548AFADD752 /* PrayerStyleViews.swift in Sources */,
+				3971B71A22E32714009E10BE /* PrayerTimeCalculator.swift in Sources */,
+				347DCB62F3ED2A75B45C7B85 /* PrayerTimesApp.swift in Sources */,
+				56D4E9442D4ED7ED83F27670 /* RTLHelper.swift in Sources */,
+				2F1F92943D5E561C8488B60A /* SessionLog.swift in Sources */,
+				C3304B1CD14C7D11A32CC597 /* SettingsWindowController.swift in Sources */,
+				E47A572403129438C52363D7 /* SkyScene.swift in Sources */,
+				14CBBA933FF654C73F0CB5A1 /* UpdateController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B36B655A752968330A8E7A29 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				427A441E1DA437ACEB25CA0C /* BehaviorTests.swift in Sources */,
 				AFC2FEF747CA7CF73DA76B89 /* PrayerTimesTests.swift in Sources */,
+				028CF7DD84AC0905356A9633 /* SnapshotTests.swift in Sources */,
+				8265A2EA7D57A1AB642C847A /* StabilityTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -324,20 +497,24 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				88C833C34D56F721E6C550AB /* AboutPane.swift in Sources */,
 				C23BD066F47EA656F5F786D7 /* AppCoordinator.swift in Sources */,
-				E8D8767A847D5C3D8D16EFDF /* AppDelegate.swift in Sources */,
+				3B3C15B8073750017C60AFDD /* AppDelegate.swift in Sources */,
 				15AD578FA99C7DE27F292831 /* AppLanguage.swift in Sources */,
+				BFFE38CE9083D3CFDA062C84 /* AppMenu.swift in Sources */,
 				059278EA14F881A7D1BC6EAB /* CountryNameMapper.swift in Sources */,
 				E130D6531CB4C22525E6F3F1 /* DiyanetAPI.swift in Sources */,
+				5AF373EA740E0BDBD8C6C8AA /* GeneralSettingsPane.swift in Sources */,
 				9F75415A0912692A6E7B6C0A /* L10n.swift in Sources */,
 				764B0401A4DBD3A2CB1BB6D5 /* LanguageManager.swift in Sources */,
+				B6DA929B07E341C28A493989 /* LaunchAtLogin.swift in Sources */,
 				D8C92485ECE62B3BC84F8B1E /* LocationModels.swift in Sources */,
 				5C09740422500F7AF967C6EE /* LocationResolver.swift in Sources */,
-				5878EDD2E031EEFC0F40203E /* LocationSettingsSection.swift in Sources */,
+				127DF25219A9A60D329265E0 /* LocationSettingsPane.swift in Sources */,
 				750F4700991E19BDAF2D9112 /* MenuBarController.swift in Sources */,
 				20C67D2E365FCD96BDDD03CD /* MenuBarDisplayStyle.swift in Sources */,
-				1229C7F19462293C61DFDB08 /* MenuBarLabel.swift in Sources */,
 				370BE18382819A9F73FBA2C3 /* NotificationService.swift in Sources */,
+				CEADE09E1EDB86111BFDBF83 /* NotificationSettingsPane.swift in Sources */,
 				14C57D6803B539C5B99E51BB /* PanelLayout.swift in Sources */,
 				5AD37E38E0DDFE9295D28766 /* PanelView.swift in Sources */,
 				0FCE632AF8728FEAEE10794E /* PanelViewStyle.swift in Sources */,
@@ -346,8 +523,10 @@
 				A4C2C61CD3D73156061EF769 /* PrayerStore.swift in Sources */,
 				EFBE2BCE7FEA5DB0EB36004C /* PrayerStyleViews.swift in Sources */,
 				0BD620365F159318F6448BB5 /* PrayerTimeCalculator.swift in Sources */,
-				331C3494B34EF98698A1013B /* PrayerTimesApp.swift in Sources */,
+				D22BC37E0BBC19973C687101 /* PrayerTimesApp.swift in Sources */,
 				C66404DAE638ACF13CAC7450 /* RTLHelper.swift in Sources */,
+				031768D33A130848D88E8DAC /* SessionLog.swift in Sources */,
+				3582D69629ADFE38D1CB4D98 /* SettingsWindowController.swift in Sources */,
 				A4E0C3BD0768A0D9A673A78D /* SkyScene.swift in Sources */,
 				35919089BA552FEE6906EB04 /* UpdateController.swift in Sources */,
 			);
@@ -378,6 +557,29 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.lutfullahkabalak.prayertimes.tests;
 				SDKROOT = macosx;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PrayerTimes.app/Contents/MacOS/PrayerTimes";
+			};
+			name = Release;
+		};
+		1BCCB20C3295CC12E6768A1D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "Resources/PrayerTimes-AppStore.entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Resources/Info-AppStore.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lutfullahkabalak.prayertimes;
+				PRODUCT_MODULE_NAME = PrayerTimes;
+				PRODUCT_NAME = PrayerTimes;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) APPSTORE";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = Release;
 		};
@@ -479,6 +681,29 @@
 			};
 			name = Debug;
 		};
+		94D748924664E508145C11E0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "Resources/PrayerTimes-AppStore.entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Resources/Info-AppStore.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lutfullahkabalak.prayertimes;
+				PRODUCT_MODULE_NAME = PrayerTimes;
+				PRODUCT_NAME = PrayerTimes;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) APPSTORE";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
 		B87E9B94C514D94B1D768FEE /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -575,6 +800,15 @@
 			buildConfigurations = (
 				4C38AF746D45FEED0619D0FB /* Debug */,
 				DAB4F19AD439687F866D45AC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		0BE13884047E3E67A91F14BB /* Build configuration list for PBXNativeTarget "PrayerTimesAppStore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				94D748924664E508145C11E0 /* Debug */,
+				1BCCB20C3295CC12E6768A1D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 enum Prayer: String, CaseIterable, Codable, Sendable, Identifiable {
     case imsak
@@ -32,8 +32,17 @@ enum Prayer: String, CaseIterable, Codable, Sendable, Identifiable {
         }
     }
 
-    /// Prayer periods that exclude the sunrise slot. Active countdown includes Güneş after sunrise.
-    static let prayerPeriods: [Prayer] = [.imsak, .ogle, .ikindi, .aksam, .yatsi]
+    /// System colors adapt to light and dark appearance and to increased contrast.
+    var tint: Color {
+        switch self {
+        case .imsak: .indigo
+        case .gunes: .orange
+        case .ogle: .blue
+        case .ikindi: .orange
+        case .aksam: .pink
+        case .yatsi: .purple
+        }
+    }
 
     /// Times that can receive notifications (includes sunrise).
     static let notifiablePrayers: [Prayer] = [.imsak, .gunes, .ogle, .ikindi, .aksam, .yatsi]
@@ -73,6 +82,16 @@ struct HijriDate: Codable, Sendable, Equatable {
         case monthNameEn = "month_name_en"
         case fullDate = "full_date"
     }
+
+    /// The API only names months in Turkish and English; other languages use the system's names.
+    func localized(_ locale: Locale) -> String {
+        guard locale.language.languageCode?.identifier != "tr" else { return fullDate }
+        var calendar = Calendar(identifier: .islamicUmmAlQura)
+        calendar.locale = locale
+        let months = calendar.monthSymbols
+        guard months.indices.contains(month - 1) else { return fullDate }
+        return "\(day) \(months[month - 1]) \(year)"
+    }
 }
 
 struct DayTimes: Codable, Sendable, Identifiable, Equatable {
@@ -82,6 +101,17 @@ struct DayTimes: Codable, Sendable, Identifiable, Equatable {
 
     var id: String {
         AppDateFormatters.dayKey.string(from: date)
+    }
+
+    /// The API marks a calendar day as midnight UTC. Midnight of that same day in another time zone
+    /// is a different instant; west of Greenwich `date` itself still falls on the previous day.
+    func startOfDay(in timeZone: TimeZone) -> Date {
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC") ?? .gmt
+        var local = Calendar(identifier: .gregorian)
+        local.timeZone = timeZone
+        let parts = utc.dateComponents([.year, .month, .day], from: date)
+        return local.date(from: parts).map(local.startOfDay) ?? date
     }
 
     enum CodingKeys: String, CodingKey {
@@ -119,8 +149,34 @@ struct DayTimes: Codable, Sendable, Identifiable, Equatable {
 
 struct ActivePrayerState: Equatable, Sendable {
     let prayer: Prayer
+    /// The time that ends this period.
+    let nextPrayer: Prayer
     let remaining: TimeInterval
+    /// `nil` when the previous day is not in the cache.
+    let periodStart: Date?
     let nextBoundary: Date
+
+    /// Share of the period that has passed, 0…1.
+    var progress: Double? {
+        guard let periodStart else { return nil }
+        let length = nextBoundary.timeIntervalSince(periodStart)
+        guard length > 0 else { return nil }
+        return min(1, max(0, 1 - remaining / length))
+    }
+
+    func contains(_ date: Date) -> Bool {
+        date < nextBoundary && date >= (periodStart ?? .distantPast)
+    }
+
+    func advanced(to date: Date) -> ActivePrayerState {
+        ActivePrayerState(
+            prayer: prayer,
+            nextPrayer: nextPrayer,
+            remaining: nextBoundary.timeIntervalSince(date),
+            periodStart: periodStart,
+            nextBoundary: nextBoundary
+        )
+    }
 }
 
 enum AppDateFormatters {

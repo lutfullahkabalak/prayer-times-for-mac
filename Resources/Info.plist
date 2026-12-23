@@ -24,8 +24,12 @@
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
 	<key>LSUIElement</key>
 	<true/>
+	<key>NSSupportsAutomaticTermination</key>
+	<false/>
+	<key>NSSupportsSuddenTermination</key>
+	<false/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Prayer Times uses your location to show accurate prayer times for your area.</string>
+	<string>Prayer Times uses your location to find your city and show its prayer times.</string>
 	<key>SUFeedURL</key>
 	<string>https://raw.githubusercontent.com/lutfullahkabalak/prayer-times-for-mac/main/appcast.xml</string>
 	<key>SUPublicEDKey</key>
@@ -36,5 +40,11 @@
 	<integer>86400</integer>
 	<key>SUEnableInstallerLauncherService</key>
 	<true/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.lifestyle</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 Lütfullah Kabalak</string>
 </dict>
 </plist>

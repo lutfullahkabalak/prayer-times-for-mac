@@ -4,7 +4,7 @@
 2. Generate the Xcode project and run the application tests.
 3. Run `scripts/release.sh` to build, sign, notarize, package, and update `appcast.xml`.
 4. Publish the stable GitHub release with its matching `dist/PrayerTimes-VERSION.zip`.
-5. Commit and push `appcast.xml` so Sparkle clients can discover the published ZIP.
+5. Commit `appcast.xml` on its own and push it only after step 4, so Sparkle clients can discover the published ZIP.
 6. Synchronize the Homebrew tap with the published release:
 
    ```sh
